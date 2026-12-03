@@ -578,6 +578,66 @@ abstract class AppLocalizations {
   /// **'已加入收藏夹'**
   String get favoritedToast;
 
+  /// No description provided for @showReference.
+  ///
+  /// In zh, this message translates to:
+  /// **'显示人形参考线'**
+  String get showReference;
+
+  /// No description provided for @hideReference.
+  ///
+  /// In zh, this message translates to:
+  /// **'隐藏人形参考线'**
+  String get hideReference;
+
+  /// No description provided for @flipCamera.
+  ///
+  /// In zh, this message translates to:
+  /// **'切换摄像头'**
+  String get flipCamera;
+
+  /// No description provided for @opacityLabel.
+  ///
+  /// In zh, this message translates to:
+  /// **'贴图透明度'**
+  String get opacityLabel;
+
+  /// No description provided for @capture.
+  ///
+  /// In zh, this message translates to:
+  /// **'拍摄'**
+  String get capture;
+
+  /// No description provided for @capturedToast.
+  ///
+  /// In zh, this message translates to:
+  /// **'已保存到应用相册'**
+  String get capturedToast;
+
+  /// No description provided for @cameraUnavailable.
+  ///
+  /// In zh, this message translates to:
+  /// **'无法使用相机，请检查权限或设备'**
+  String get cameraUnavailable;
+
+  /// No description provided for @cameraInitFailed.
+  ///
+  /// In zh, this message translates to:
+  /// **'相机启动失败，请重试'**
+  String get cameraInitFailed;
+
+  /// No description provided for @switchStyle.
+  ///
+  /// In zh, this message translates to:
+  /// **'换个风格'**
+  String get switchStyle;
+
+  /// No description provided for @dragHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'拖动调整位置，双指缩放大小'**
+  String get dragHint;
+
   /// No description provided for @wardrobeEmptyTitle.
   ///
   /// In zh, this message translates to:

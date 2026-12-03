@@ -260,6 +260,36 @@ class AppLocalizationsZh extends AppLocalizations {
   String get favoritedToast => '已加入收藏夹';
 
   @override
+  String get showReference => '显示人形参考线';
+
+  @override
+  String get hideReference => '隐藏人形参考线';
+
+  @override
+  String get flipCamera => '切换摄像头';
+
+  @override
+  String get opacityLabel => '贴图透明度';
+
+  @override
+  String get capture => '拍摄';
+
+  @override
+  String get capturedToast => '已保存到应用相册';
+
+  @override
+  String get cameraUnavailable => '无法使用相机，请检查权限或设备';
+
+  @override
+  String get cameraInitFailed => '相机启动失败，请重试';
+
+  @override
+  String get switchStyle => '换个风格';
+
+  @override
+  String get dragHint => '拖动调整位置，双指缩放大小';
+
+  @override
   String get wardrobeEmptyTitle => '衣橱还是空的';
 
   @override

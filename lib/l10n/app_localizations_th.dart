@@ -262,6 +262,37 @@ class AppLocalizationsTh extends AppLocalizations {
   String get favoritedToast => 'เก็บเข้าคอลเลกชันแล้ว';
 
   @override
+  String get showReference => 'แสดงเส้นสัดส่วน';
+
+  @override
+  String get hideReference => 'ซ่อนเส้นสัดส่วน';
+
+  @override
+  String get flipCamera => 'สลับกล้อง';
+
+  @override
+  String get opacityLabel => 'ความโปร่งใสของภาพ';
+
+  @override
+  String get capture => 'ถ่ายภาพ';
+
+  @override
+  String get capturedToast => 'บันทึกลงอัลบั้มแอปแล้ว';
+
+  @override
+  String get cameraUnavailable =>
+      'ใช้กล้องไม่ได้ กรุณาตรวจสอบสิทธิ์หรืออุปกรณ์';
+
+  @override
+  String get cameraInitFailed => 'เปิดกล้องไม่สำเร็จ กรุณาลองใหม่';
+
+  @override
+  String get switchStyle => 'เปลี่ยนสไตล์';
+
+  @override
+  String get dragHint => 'ลากเพื่อย้ายตำแหน่ง สองนิ้วเพื่อย่อขยาย';
+
+  @override
   String get wardrobeEmptyTitle => 'ตู้เสื้อผ้ายังว่างอยู่';
 
   @override
