@@ -6,6 +6,14 @@
   "tabFavorites": "รายการโปรด",
   "tabProfile": "ของฉัน",
 
+  "homeGreeting": "วันนี้ใส่ชุดอะไรดี?",
+  "homeSubtitle": "เลือกเสื้อผ้าจากตู้เสื้อผ้า แล้วดูว่าจะแมตช์ได้อย่างไร",
+  "quickWardrobe": "ตู้เสื้อผ้าของฉัน",
+  "quickRecommend": "แนะนำการแต่งตัว",
+  "quickFavorites": "ชุดที่บันทึกไว้",
+  "wardrobeOverview": "ภาพรวมตู้เสื้อผ้า",
+  "viewAll": "ดูทั้งหมด",
+
   "save": "บันทึก",
   "cancel": "ยกเลิก",
   "delete": "ลบ",

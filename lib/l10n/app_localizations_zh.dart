@@ -25,6 +25,27 @@ class AppLocalizationsZh extends AppLocalizations {
   String get tabProfile => '我的';
 
   @override
+  String get homeGreeting => '今天穿点什么？';
+
+  @override
+  String get homeSubtitle => '从衣橱挑一件单品，看看能搭出什么';
+
+  @override
+  String get quickWardrobe => '我的衣橱';
+
+  @override
+  String get quickRecommend => '穿搭推荐';
+
+  @override
+  String get quickFavorites => '收藏搭配';
+
+  @override
+  String get wardrobeOverview => '衣橱概览';
+
+  @override
+  String get viewAll => '查看全部';
+
+  @override
   String get save => '保存';
 
   @override

@@ -128,6 +128,48 @@ abstract class AppLocalizations {
   /// **'我的'**
   String get tabProfile;
 
+  /// No description provided for @homeGreeting.
+  ///
+  /// In zh, this message translates to:
+  /// **'今天穿点什么？'**
+  String get homeGreeting;
+
+  /// No description provided for @homeSubtitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'从衣橱挑一件单品，看看能搭出什么'**
+  String get homeSubtitle;
+
+  /// No description provided for @quickWardrobe.
+  ///
+  /// In zh, this message translates to:
+  /// **'我的衣橱'**
+  String get quickWardrobe;
+
+  /// No description provided for @quickRecommend.
+  ///
+  /// In zh, this message translates to:
+  /// **'穿搭推荐'**
+  String get quickRecommend;
+
+  /// No description provided for @quickFavorites.
+  ///
+  /// In zh, this message translates to:
+  /// **'收藏搭配'**
+  String get quickFavorites;
+
+  /// No description provided for @wardrobeOverview.
+  ///
+  /// In zh, this message translates to:
+  /// **'衣橱概览'**
+  String get wardrobeOverview;
+
+  /// No description provided for @viewAll.
+  ///
+  /// In zh, this message translates to:
+  /// **'查看全部'**
+  String get viewAll;
+
   /// No description provided for @save.
   ///
   /// In zh, this message translates to:

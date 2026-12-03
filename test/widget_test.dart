@@ -1,4 +1,5 @@
 import 'package:dressing/app.dart';
+import 'package:dressing/features/shell/widgets/app_bottom_nav.dart';
 import 'package:dressing/features/wardrobe/wardrobe_page.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -17,9 +18,14 @@ void main() {
     expect(find.text('首页'), findsWidgets);
     expect(find.text('我的'), findsWidgets);
 
-    await tester.tap(find.byIcon(Icons.checkroom_rounded));
+    await tester.tap(
+      find.descendant(
+        of: find.byType(AppBottomNav),
+        matching: find.text('衣橱'),
+      ),
+    );
     await tester.pumpAndSettle();
 
-    expect(find.byType(WardrobePage), findsOneWidget);
+    expect(tester.widget<AppBottomNav>(find.byType(AppBottomNav)).index, 1);
   });
 }

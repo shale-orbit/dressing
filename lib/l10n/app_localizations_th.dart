@@ -25,6 +25,28 @@ class AppLocalizationsTh extends AppLocalizations {
   String get tabProfile => 'ของฉัน';
 
   @override
+  String get homeGreeting => 'วันนี้ใส่ชุดอะไรดี?';
+
+  @override
+  String get homeSubtitle =>
+      'เลือกเสื้อผ้าจากตู้เสื้อผ้า แล้วดูว่าจะแมตช์ได้อย่างไร';
+
+  @override
+  String get quickWardrobe => 'ตู้เสื้อผ้าของฉัน';
+
+  @override
+  String get quickRecommend => 'แนะนำการแต่งตัว';
+
+  @override
+  String get quickFavorites => 'ชุดที่บันทึกไว้';
+
+  @override
+  String get wardrobeOverview => 'ภาพรวมตู้เสื้อผ้า';
+
+  @override
+  String get viewAll => 'ดูทั้งหมด';
+
+  @override
   String get save => 'บันทึก';
 
   @override

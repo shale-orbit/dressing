@@ -17,13 +17,20 @@ class AppShell extends StatefulWidget {
 
 class _AppShellState extends State<AppShell> {
   int _index = 0;
+  late final List<Widget> _pages;
 
-  static const _pages = <Widget>[
-    HomePage(),
-    WardrobePage(),
-    FavoritesPage(),
-    ProfilePage(),
-  ];
+  @override
+  void initState() {
+    super.initState();
+    _pages = [
+      HomePage(onOpenTab: _openTab),
+      const WardrobePage(),
+      const FavoritesPage(),
+      const ProfilePage(),
+    ];
+  }
+
+  void _openTab(int index) => setState(() => _index = index);
 
   @override
   Widget build(BuildContext context) {
