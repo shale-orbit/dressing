@@ -119,6 +119,17 @@ class ImageService {
     await _tryDelete(thumbFile(thumbName));
   }
 
+  /// 当前缓存占用字节数（缩略图 + 临时截图）
+  Future<int> cacheSize() => _cacheSize();
+
+  /// 取消收藏时清理该搭配的拼版图与快照文件
+  Future<void> deleteCollectFiles(List<String> snapshots, String matchImg) async {
+    for (final name in snapshots) {
+      await _tryDelete(snapshotFile(name));
+    }
+    if (matchImg.isNotEmpty) await _tryDelete(matchFile(matchImg));
+  }
+
   /// 清理缓存：只删除缩略图与临时截图，不动原图、快照与收藏数据
   Future<CacheClearResult> clearCache() async {
     final freed = await _cacheSize();

@@ -290,6 +290,88 @@ class AppLocalizationsZh extends AppLocalizations {
   String get dragHint => '拖动调整位置，双指缩放大小';
 
   @override
+  String favoritesCount(int count) {
+    return '$count 套搭配';
+  }
+
+  @override
+  String get favoritesEmptyTitle => '还没有收藏的搭配';
+
+  @override
+  String get favoritesEmptyDesc => '在推荐页点「收藏」，喜欢的搭配就会出现在这里';
+
+  @override
+  String get removeFavorite => '取消收藏';
+
+  @override
+  String get filterCategory => '按品类筛选';
+
+  @override
+  String get profileName => '妙搭用户';
+
+  @override
+  String get statClothes => '衣物';
+
+  @override
+  String get statFavorites => '收藏';
+
+  @override
+  String get sectionStyle => '风格偏好';
+
+  @override
+  String get stylePrefDesc => '选择常穿的风格，推荐时会优先展示';
+
+  @override
+  String get sectionBody => '身材数据';
+
+  @override
+  String get heightLabel => '身高';
+
+  @override
+  String get weightLabel => '体重';
+
+  @override
+  String get sectionSettings => '设置';
+
+  @override
+  String get languageLabel => '语言';
+
+  @override
+  String get langZh => '简体中文';
+
+  @override
+  String get langTh => '泰语';
+
+  @override
+  String get darkModeLabel => '深色模式';
+
+  @override
+  String get clearCacheLabel => '清理缓存';
+
+  @override
+  String get clearCacheDesc => '仅清理缩略图与临时截图，衣物与收藏不受影响';
+
+  @override
+  String cacheSize(String size) {
+    return '当前占用 $size';
+  }
+
+  @override
+  String clearedToast(int count) {
+    return '已清理 $count 个文件';
+  }
+
+  @override
+  String get usageGuide => '使用说明';
+
+  @override
+  String get guideContent =>
+      '1. 在「衣橱」里为每件衣物拍一张平铺图，选择品类、色系和风格标签。\n2. 点开任意衣物进入「穿搭推荐」，选择风格或保留「全部风格」，系统会给出 3–5 套搭配。\n3. 点击单品胶囊可锁定该单品，再点「换一批」换组合；点「收藏」保存喜欢的搭配。\n4. 点「预览效果」打开相机，把贴图拖到身上，支持双指缩放与透明度调节，按快门保存截图。\n5. 在「我的」设置常穿风格、身高体重与语言，推荐结果和参考人形会同步变化。';
+
+  @override
+  String get close => '关闭';
+
+  @override
   String get wardrobeEmptyTitle => '衣橱还是空的';
 
   @override

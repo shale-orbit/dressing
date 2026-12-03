@@ -293,6 +293,90 @@ class AppLocalizationsTh extends AppLocalizations {
   String get dragHint => 'ลากเพื่อย้ายตำแหน่ง สองนิ้วเพื่อย่อขยาย';
 
   @override
+  String favoritesCount(int count) {
+    return '$count ลุค';
+  }
+
+  @override
+  String get favoritesEmptyTitle => 'ยังไม่มีลุคที่เก็บไว้';
+
+  @override
+  String get favoritesEmptyDesc =>
+      'กด «เก็บ» ในหน้าคำแนะนำ ลุคที่ชอบจะมาแสดงที่นี่';
+
+  @override
+  String get removeFavorite => 'ยกเลิกการเก็บ';
+
+  @override
+  String get filterCategory => 'กรองตามหมวดหมู่';
+
+  @override
+  String get profileName => 'ผู้ใช้เดรสซิ่ง';
+
+  @override
+  String get statClothes => 'เสื้อผ้า';
+
+  @override
+  String get statFavorites => 'รายการโปรด';
+
+  @override
+  String get sectionStyle => 'สไตล์ที่ชอบ';
+
+  @override
+  String get stylePrefDesc => 'เลือกสไตล์ที่ใส่บ่อย ระบบจะแนะนำก่อน';
+
+  @override
+  String get sectionBody => 'ข้อมูลรูปร่าง';
+
+  @override
+  String get heightLabel => 'ส่วนสูง';
+
+  @override
+  String get weightLabel => 'น้ำหนัก';
+
+  @override
+  String get sectionSettings => 'ตั้งค่า';
+
+  @override
+  String get languageLabel => 'ภาษา';
+
+  @override
+  String get langZh => 'จีนตัวย่อ';
+
+  @override
+  String get langTh => 'ไทย';
+
+  @override
+  String get darkModeLabel => 'โหมดมืด';
+
+  @override
+  String get clearCacheLabel => 'ล้างแคช';
+
+  @override
+  String get clearCacheDesc =>
+      'ล้างเฉพาะภาพย่อและภาพชั่วคราว ข้อมูลเสื้อผ้าและรายการโปรดยังอยู่';
+
+  @override
+  String cacheSize(String size) {
+    return 'ใช้พื้นที่ $size';
+  }
+
+  @override
+  String clearedToast(int count) {
+    return 'ล้างแล้ว $count ไฟล์';
+  }
+
+  @override
+  String get usageGuide => 'วิธีใช้งาน';
+
+  @override
+  String get guideContent =>
+      '1. ใน «ตู้เสื้อผ้า» ถ่ายภาพเสื้อผ้าแต่ละชิ้น แล้วเลือกหมวดหมู่ โทนสี และแท็กสไตล์\n2. แตะเสื้อผ้าชิ้นใดก็ได้เพื่อเข้าสู่ «แนะนำลุค» เลือกสไตล์หรือใช้ «ทุกสไตล์» ระบบจะเสนอ 3–5 ลุค\n3. แตะป้ายของชิ้นไหนเพื่อล็อกชิ้นนั้น แล้วกด «เปลี่ยนชุดใหม่» เพื่อสลับชุด กด «เก็บ» เพื่อบันทึกลุคที่ชอบ\n4. กด «พรีวิว» เพื่อเปิดกล้อง ลากภาพไปทับตัว สองนิ้วเพื่อย่อขยาย ปรับความโปร่งใส แล้วกดชัตเตอร์เพื่อบันทึกภาพ\n5. ใน «ของฉัน» ตั้งสไตล์ที่ใส่บ่อย ส่วนสูง น้ำหนัก และภาษา คำแนะนำกับหุ่นอ้างอิงจะเปลี่ยนตาม';
+
+  @override
+  String get close => 'ปิด';
+
+  @override
   String get wardrobeEmptyTitle => 'ตู้เสื้อผ้ายังว่างอยู่';
 
   @override

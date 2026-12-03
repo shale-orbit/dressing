@@ -638,6 +638,156 @@ abstract class AppLocalizations {
   /// **'拖动调整位置，双指缩放大小'**
   String get dragHint;
 
+  /// No description provided for @favoritesCount.
+  ///
+  /// In zh, this message translates to:
+  /// **'{count} 套搭配'**
+  String favoritesCount(int count);
+
+  /// No description provided for @favoritesEmptyTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'还没有收藏的搭配'**
+  String get favoritesEmptyTitle;
+
+  /// No description provided for @favoritesEmptyDesc.
+  ///
+  /// In zh, this message translates to:
+  /// **'在推荐页点「收藏」，喜欢的搭配就会出现在这里'**
+  String get favoritesEmptyDesc;
+
+  /// No description provided for @removeFavorite.
+  ///
+  /// In zh, this message translates to:
+  /// **'取消收藏'**
+  String get removeFavorite;
+
+  /// No description provided for @filterCategory.
+  ///
+  /// In zh, this message translates to:
+  /// **'按品类筛选'**
+  String get filterCategory;
+
+  /// No description provided for @profileName.
+  ///
+  /// In zh, this message translates to:
+  /// **'妙搭用户'**
+  String get profileName;
+
+  /// No description provided for @statClothes.
+  ///
+  /// In zh, this message translates to:
+  /// **'衣物'**
+  String get statClothes;
+
+  /// No description provided for @statFavorites.
+  ///
+  /// In zh, this message translates to:
+  /// **'收藏'**
+  String get statFavorites;
+
+  /// No description provided for @sectionStyle.
+  ///
+  /// In zh, this message translates to:
+  /// **'风格偏好'**
+  String get sectionStyle;
+
+  /// No description provided for @stylePrefDesc.
+  ///
+  /// In zh, this message translates to:
+  /// **'选择常穿的风格，推荐时会优先展示'**
+  String get stylePrefDesc;
+
+  /// No description provided for @sectionBody.
+  ///
+  /// In zh, this message translates to:
+  /// **'身材数据'**
+  String get sectionBody;
+
+  /// No description provided for @heightLabel.
+  ///
+  /// In zh, this message translates to:
+  /// **'身高'**
+  String get heightLabel;
+
+  /// No description provided for @weightLabel.
+  ///
+  /// In zh, this message translates to:
+  /// **'体重'**
+  String get weightLabel;
+
+  /// No description provided for @sectionSettings.
+  ///
+  /// In zh, this message translates to:
+  /// **'设置'**
+  String get sectionSettings;
+
+  /// No description provided for @languageLabel.
+  ///
+  /// In zh, this message translates to:
+  /// **'语言'**
+  String get languageLabel;
+
+  /// No description provided for @langZh.
+  ///
+  /// In zh, this message translates to:
+  /// **'简体中文'**
+  String get langZh;
+
+  /// No description provided for @langTh.
+  ///
+  /// In zh, this message translates to:
+  /// **'泰语'**
+  String get langTh;
+
+  /// No description provided for @darkModeLabel.
+  ///
+  /// In zh, this message translates to:
+  /// **'深色模式'**
+  String get darkModeLabel;
+
+  /// No description provided for @clearCacheLabel.
+  ///
+  /// In zh, this message translates to:
+  /// **'清理缓存'**
+  String get clearCacheLabel;
+
+  /// No description provided for @clearCacheDesc.
+  ///
+  /// In zh, this message translates to:
+  /// **'仅清理缩略图与临时截图，衣物与收藏不受影响'**
+  String get clearCacheDesc;
+
+  /// No description provided for @cacheSize.
+  ///
+  /// In zh, this message translates to:
+  /// **'当前占用 {size}'**
+  String cacheSize(String size);
+
+  /// No description provided for @clearedToast.
+  ///
+  /// In zh, this message translates to:
+  /// **'已清理 {count} 个文件'**
+  String clearedToast(int count);
+
+  /// No description provided for @usageGuide.
+  ///
+  /// In zh, this message translates to:
+  /// **'使用说明'**
+  String get usageGuide;
+
+  /// No description provided for @guideContent.
+  ///
+  /// In zh, this message translates to:
+  /// **'1. 在「衣橱」里为每件衣物拍一张平铺图，选择品类、色系和风格标签。\n2. 点开任意衣物进入「穿搭推荐」，选择风格或保留「全部风格」，系统会给出 3–5 套搭配。\n3. 点击单品胶囊可锁定该单品，再点「换一批」换组合；点「收藏」保存喜欢的搭配。\n4. 点「预览效果」打开相机，把贴图拖到身上，支持双指缩放与透明度调节，按快门保存截图。\n5. 在「我的」设置常穿风格、身高体重与语言，推荐结果和参考人形会同步变化。'**
+  String get guideContent;
+
+  /// No description provided for @close.
+  ///
+  /// In zh, this message translates to:
+  /// **'关闭'**
+  String get close;
+
   /// No description provided for @wardrobeEmptyTitle.
   ///
   /// In zh, this message translates to:
