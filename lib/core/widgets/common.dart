@@ -116,6 +116,63 @@ class PageHeader extends StatelessWidget {
   }
 }
 
+/// 胶囊选择按钮（风格 / 品类 / 季节等）
+class SelectPill extends StatelessWidget {
+  const SelectPill({
+    super.key,
+    required this.label,
+    required this.selected,
+    required this.onTap,
+    this.dense = false,
+  });
+
+  final String label;
+  final bool selected;
+  final VoidCallback onTap;
+  final bool dense;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = Theme.of(context).colorScheme;
+    final isLight = colors.brightness == Brightness.light;
+    return InkWell(
+      onTap: onTap,
+      borderRadius: BorderRadius.circular(999),
+      child: AnimatedContainer(
+        duration: const Duration(milliseconds: 160),
+        padding: EdgeInsets.symmetric(
+          horizontal: dense ? 13 : 16,
+          vertical: dense ? 8 : 10,
+        ),
+        decoration: BoxDecoration(
+          color: selected
+              ? (isLight
+                  ? AppColors.accentSoft
+                  : AppColors.accent.withValues(alpha: .18))
+              : colors.surface,
+          borderRadius: BorderRadius.circular(999),
+          border: Border.all(
+            color: selected
+                ? AppColors.accent
+                : (isLight ? AppColors.line : AppColors.darkLine),
+            width: selected ? 1.4 : 1,
+          ),
+        ),
+        child: Text(
+          label,
+          style: TextStyle(
+            fontSize: dense ? 12.5 : 13,
+            fontWeight: selected ? FontWeight.w600 : FontWeight.w500,
+            color: selected
+                ? (isLight ? AppColors.accentDeep : AppColors.accent)
+                : colors.onSurface.withValues(alpha: .82),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
 /// 浅色描边卡片容器
 class SoftCard extends StatelessWidget {
   const SoftCard({

@@ -6,6 +6,7 @@ import '../../app_scope.dart';
 import '../../core/i18n/enum_labels.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_theme.dart';
+import '../../core/widgets/common.dart';
 import '../../core/widgets/image_pick_sheet.dart';
 import '../../data/models/clothes.dart';
 import '../../data/models/enums.dart';
@@ -212,7 +213,7 @@ class _EditClothesPageState extends State<EditClothesPage> {
             runSpacing: 10,
             children: [
               for (final type in ClothesType.values)
-                _SelectPill(
+                SelectPill(
                   label: type.label(l10n),
                   selected: _type == type,
                   onTap: () => setState(() => _type = type),
@@ -243,7 +244,7 @@ class _EditClothesPageState extends State<EditClothesPage> {
             runSpacing: 10,
             children: [
               for (final style in StyleType.values)
-                _SelectPill(
+                SelectPill(
                   label: style.label(l10n),
                   selected: _styles.contains(style),
                   onTap: () => setState(() {
@@ -260,7 +261,7 @@ class _EditClothesPageState extends State<EditClothesPage> {
             runSpacing: 10,
             children: [
               for (final season in SeasonType.values)
-                _SelectPill(
+                SelectPill(
                   label: season.label(l10n),
                   selected: _season == season,
                   onTap: () => setState(() => _season = season),
@@ -362,54 +363,6 @@ class _EditClothesPageState extends State<EditClothesPage> {
     return Text(
       text,
       style: Theme.of(context).textTheme.labelLarge,
-    );
-  }
-}
-
-class _SelectPill extends StatelessWidget {
-  const _SelectPill({
-    required this.label,
-    required this.selected,
-    required this.onTap,
-  });
-
-  final String label;
-  final bool selected;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    final colors = Theme.of(context).colorScheme;
-    final isLight = colors.brightness == Brightness.light;
-    return InkWell(
-      onTap: onTap,
-      borderRadius: BorderRadius.circular(999),
-      child: AnimatedContainer(
-        duration: const Duration(milliseconds: 160),
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
-        decoration: BoxDecoration(
-          color: selected
-              ? (isLight ? AppColors.accentSoft : AppColors.accent.withValues(alpha: .18))
-              : colors.surface,
-          borderRadius: BorderRadius.circular(999),
-          border: Border.all(
-            color: selected
-                ? AppColors.accent
-                : (isLight ? AppColors.line : AppColors.darkLine),
-            width: selected ? 1.4 : 1,
-          ),
-        ),
-        child: Text(
-          label,
-          style: TextStyle(
-            fontSize: 13,
-            fontWeight: selected ? FontWeight.w600 : FontWeight.w500,
-            color: selected
-                ? (isLight ? AppColors.accentDeep : AppColors.accent)
-                : colors.onSurface.withValues(alpha: .82),
-          ),
-        ),
-      ),
     );
   }
 }

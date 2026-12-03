@@ -464,6 +464,120 @@ abstract class AppLocalizations {
   /// **'穿搭推荐'**
   String get recommendTitle;
 
+  /// No description provided for @allStyles.
+  ///
+  /// In zh, this message translates to:
+  /// **'全部风格'**
+  String get allStyles;
+
+  /// No description provided for @changeBatch.
+  ///
+  /// In zh, this message translates to:
+  /// **'换一批'**
+  String get changeBatch;
+
+  /// No description provided for @outfitTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'{style}套装'**
+  String outfitTitle(String style);
+
+  /// No description provided for @previewOutfit.
+  ///
+  /// In zh, this message translates to:
+  /// **'预览效果'**
+  String get previewOutfit;
+
+  /// No description provided for @addToFavorites.
+  ///
+  /// In zh, this message translates to:
+  /// **'收藏'**
+  String get addToFavorites;
+
+  /// No description provided for @favorited.
+  ///
+  /// In zh, this message translates to:
+  /// **'已收藏'**
+  String get favorited;
+
+  /// No description provided for @lockItem.
+  ///
+  /// In zh, this message translates to:
+  /// **'锁定单品'**
+  String get lockItem;
+
+  /// No description provided for @unlockItem.
+  ///
+  /// In zh, this message translates to:
+  /// **'取消锁定'**
+  String get unlockItem;
+
+  /// No description provided for @anchorTag.
+  ///
+  /// In zh, this message translates to:
+  /// **'锚点'**
+  String get anchorTag;
+
+  /// No description provided for @missingTypeHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'还差一件{type}'**
+  String missingTypeHint(String type);
+
+  /// No description provided for @missingTypeHintDesc.
+  ///
+  /// In zh, this message translates to:
+  /// **'先看两件套方案，补齐衣物后推荐会更完整'**
+  String get missingTypeHintDesc;
+
+  /// No description provided for @noOutfitTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'暂时凑不出搭配'**
+  String get noOutfitTitle;
+
+  /// No description provided for @noOutfitDesc.
+  ///
+  /// In zh, this message translates to:
+  /// **'再多添加几件衣物，推荐会更丰富'**
+  String get noOutfitDesc;
+
+  /// No description provided for @batchExhausted.
+  ///
+  /// In zh, this message translates to:
+  /// **'当前风格的方案已全部展示'**
+  String get batchExhausted;
+
+  /// No description provided for @scorePoints.
+  ///
+  /// In zh, this message translates to:
+  /// **'{score} 分'**
+  String scorePoints(int score);
+
+  /// No description provided for @previewTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'相机预览'**
+  String get previewTitle;
+
+  /// No description provided for @outfitDesc.
+  ///
+  /// In zh, this message translates to:
+  /// **'由 {items} 组成，风格统一、配色协调'**
+  String outfitDesc(String items);
+
+  /// No description provided for @uncollected.
+  ///
+  /// In zh, this message translates to:
+  /// **'已取消收藏'**
+  String get uncollected;
+
+  /// No description provided for @favoritedToast.
+  ///
+  /// In zh, this message translates to:
+  /// **'已加入收藏夹'**
+  String get favoritedToast;
+
   /// No description provided for @wardrobeEmptyTitle.
   ///
   /// In zh, this message translates to:

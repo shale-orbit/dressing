@@ -74,6 +74,53 @@
   "styleRequired": "请至少选择一个风格标签",
   "addPhotoHint": "点击选择图片",
   "recommendTitle": "穿搭推荐",
+  "allStyles": "全部风格",
+  "changeBatch": "换一批",
+  "outfitTitle": "{style}套装",
+  "@outfitTitle": {
+    "placeholders": {
+      "style": {
+        "type": "String"
+      }
+    }
+  },
+  "previewOutfit": "预览效果",
+  "addToFavorites": "收藏",
+  "favorited": "已收藏",
+  "lockItem": "锁定单品",
+  "unlockItem": "取消锁定",
+  "anchorTag": "锚点",
+  "missingTypeHint": "还差一件{type}",
+  "@missingTypeHint": {
+    "placeholders": {
+      "type": {
+        "type": "String"
+      }
+    }
+  },
+  "missingTypeHintDesc": "先看两件套方案，补齐衣物后推荐会更完整",
+  "noOutfitTitle": "暂时凑不出搭配",
+  "noOutfitDesc": "再多添加几件衣物，推荐会更丰富",
+  "batchExhausted": "当前风格的方案已全部展示",
+  "scorePoints": "{score} 分",
+  "@scorePoints": {
+    "placeholders": {
+      "score": {
+        "type": "int"
+      }
+    }
+  },
+  "previewTitle": "相机预览",
+  "outfitDesc": "由 {items} 组成，风格统一、配色协调",
+  "@outfitDesc": {
+    "placeholders": {
+      "items": {
+        "type": "String"
+      }
+    }
+  },
+  "uncollected": "已取消收藏",
+  "favoritedToast": "已加入收藏夹",
   "wardrobeEmptyTitle": "衣橱还是空的",
   "wardrobeEmptyDesc": "先添加几件常穿的衣物，推荐才有素材",
   "addFirstClothes": "添加第一件衣物",

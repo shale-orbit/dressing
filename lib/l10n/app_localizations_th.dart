@@ -196,6 +196,72 @@ class AppLocalizationsTh extends AppLocalizations {
   String get recommendTitle => 'แนะนำลุค';
 
   @override
+  String get allStyles => 'ทุกสไตล์';
+
+  @override
+  String get changeBatch => 'เปลี่ยนชุดใหม่';
+
+  @override
+  String outfitTitle(String style) {
+    return 'ลุค$style';
+  }
+
+  @override
+  String get previewOutfit => 'พรีวิว';
+
+  @override
+  String get addToFavorites => 'เก็บ';
+
+  @override
+  String get favorited => 'เก็บแล้ว';
+
+  @override
+  String get lockItem => 'ล็อกชิ้นนี้';
+
+  @override
+  String get unlockItem => 'ปลดล็อก';
+
+  @override
+  String get anchorTag => 'ชิ้นหลัก';
+
+  @override
+  String missingTypeHint(String type) {
+    return 'ขาด$typeอีกหนึ่งชิ้น';
+  }
+
+  @override
+  String get missingTypeHintDesc =>
+      'ดูชุดสองชิ้นไปก่อน เพิ่มชิ้นที่ขาดแล้วคำแนะนำจะสมบูรณ์ขึ้น';
+
+  @override
+  String get noOutfitTitle => 'ยังจัดลุคไม่ได้';
+
+  @override
+  String get noOutfitDesc => 'เพิ่มเสื้อผ้าอีกสักสองสามชิ้นแล้วลองใหม่';
+
+  @override
+  String get batchExhausted => 'แสดงลุคของสไตล์นี้ครบแล้ว';
+
+  @override
+  String scorePoints(int score) {
+    return '$score คะแนน';
+  }
+
+  @override
+  String get previewTitle => 'พรีวิวกล้อง';
+
+  @override
+  String outfitDesc(String items) {
+    return 'ประกอบด้วย $items สไตล์เข้าชุดและสีสันกลมกล่อม';
+  }
+
+  @override
+  String get uncollected => 'ยกเลิกการเก็บแล้ว';
+
+  @override
+  String get favoritedToast => 'เก็บเข้าคอลเลกชันแล้ว';
+
+  @override
   String get wardrobeEmptyTitle => 'ตู้เสื้อผ้ายังว่างอยู่';
 
   @override

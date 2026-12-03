@@ -195,6 +195,71 @@ class AppLocalizationsZh extends AppLocalizations {
   String get recommendTitle => '穿搭推荐';
 
   @override
+  String get allStyles => '全部风格';
+
+  @override
+  String get changeBatch => '换一批';
+
+  @override
+  String outfitTitle(String style) {
+    return '$style套装';
+  }
+
+  @override
+  String get previewOutfit => '预览效果';
+
+  @override
+  String get addToFavorites => '收藏';
+
+  @override
+  String get favorited => '已收藏';
+
+  @override
+  String get lockItem => '锁定单品';
+
+  @override
+  String get unlockItem => '取消锁定';
+
+  @override
+  String get anchorTag => '锚点';
+
+  @override
+  String missingTypeHint(String type) {
+    return '还差一件$type';
+  }
+
+  @override
+  String get missingTypeHintDesc => '先看两件套方案，补齐衣物后推荐会更完整';
+
+  @override
+  String get noOutfitTitle => '暂时凑不出搭配';
+
+  @override
+  String get noOutfitDesc => '再多添加几件衣物，推荐会更丰富';
+
+  @override
+  String get batchExhausted => '当前风格的方案已全部展示';
+
+  @override
+  String scorePoints(int score) {
+    return '$score 分';
+  }
+
+  @override
+  String get previewTitle => '相机预览';
+
+  @override
+  String outfitDesc(String items) {
+    return '由 $items 组成，风格统一、配色协调';
+  }
+
+  @override
+  String get uncollected => '已取消收藏';
+
+  @override
+  String get favoritedToast => '已加入收藏夹';
+
+  @override
   String get wardrobeEmptyTitle => '衣橱还是空的';
 
   @override

@@ -27,6 +27,13 @@ class AppScope extends InheritedWidget {
     return scope!;
   }
 
+  /// 不建立依赖关系的读取，可在 initState 中使用
+  static AppScope read(BuildContext context) {
+    final scope = context.getInheritedWidgetOfExactType<AppScope>();
+    assert(scope != null, 'AppScope 未挂载：请在 main 中包裹 DressingApp');
+    return scope!;
+  }
+
   @override
   bool updateShouldNotify(AppScope oldWidget) =>
       clothes != oldWidget.clothes ||
