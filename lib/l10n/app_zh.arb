@@ -4,5 +4,84 @@
   "tabHome": "首页",
   "tabWardrobe": "衣橱",
   "tabFavorites": "收藏",
-  "tabProfile": "我的"
+  "tabProfile": "我的",
+
+  "save": "保存",
+  "cancel": "取消",
+  "delete": "删除",
+  "retry": "重试",
+  "done": "完成",
+  "goSettings": "去设置",
+  "all": "全部",
+
+  "typeTop": "上衣",
+  "typePants": "裤子",
+  "typeSkirt": "半身裙",
+  "typeCoat": "外套",
+  "typeSweater": "毛衣",
+
+  "styleCasual": "休闲",
+  "styleSweet": "甜妹",
+  "styleCommute": "通勤",
+  "styleSport": "运动",
+  "styleMinimal": "简约",
+  "styleBusiness": "商务",
+
+  "seasonSpring": "春季",
+  "seasonSummer": "夏季",
+  "seasonAutumn": "秋季",
+  "seasonWinter": "冬季",
+  "seasonAll": "四季",
+
+  "colorBlack": "黑色",
+  "colorWhite": "白色",
+  "colorGray": "灰色",
+  "colorBeige": "米色",
+  "colorBrown": "棕色",
+  "colorRed": "红色",
+  "colorOrange": "橙色",
+  "colorYellow": "黄色",
+  "colorPink": "粉色",
+  "colorGreen": "绿色",
+  "colorBlue": "蓝色",
+  "colorPurple": "紫色",
+  "colorDenim": "牛仔蓝",
+
+  "clothesCount": "{count} 件衣物",
+  "@clothesCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "addClothes": "添加衣物",
+  "fromCamera": "拍照",
+  "fromGallery": "从相册选择",
+  "editClothes": "编辑衣物",
+  "clothesName": "衣物名称",
+  "clothesNameHint": "例如：白色衬衫",
+  "category": "品类",
+  "colorFamily": "色系",
+  "styleTags": "风格标签",
+  "season": "适穿季节",
+  "deleteClothes": "删除衣物",
+  "deleteClothesConfirm": "删除后该衣物不再出现在推荐中，图片文件同步清理。确定删除吗？",
+  "clothesSaved": "已保存",
+  "clothesDeleted": "已删除",
+  "nameRequired": "请填写衣物名称",
+  "imageRequired": "请先选择衣物图片",
+  "styleRequired": "请至少选择一个风格标签",
+  "addPhotoHint": "点击选择图片",
+  "recommendTitle": "穿搭推荐",
+  "wardrobeEmptyTitle": "衣橱还是空的",
+  "wardrobeEmptyDesc": "先添加几件常穿的衣物，推荐才有素材",
+  "addFirstClothes": "添加第一件衣物",
+
+  "camPermTitle": "需要相机权限",
+  "camPermDesc": "用于拍摄衣物照片，并在相机预览页叠加穿搭贴图",
+  "camPermGrant": "允许使用",
+  "camPermDenied": "未获得相机权限，可稍后重试",
+  "camPermPermanentlyDenied": "相机权限已被永久拒绝，请到系统设置中开启",
+  "galleryFailed": "图片读取失败，请重试"
 }

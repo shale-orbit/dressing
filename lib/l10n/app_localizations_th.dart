@@ -23,4 +23,204 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get tabProfile => 'ของฉัน';
+
+  @override
+  String get save => 'บันทึก';
+
+  @override
+  String get cancel => 'ยกเลิก';
+
+  @override
+  String get delete => 'ลบ';
+
+  @override
+  String get retry => 'ลองอีกครั้ง';
+
+  @override
+  String get done => 'เสร็จสิ้น';
+
+  @override
+  String get goSettings => 'ไปที่การตั้งค่า';
+
+  @override
+  String get all => 'ทั้งหมด';
+
+  @override
+  String get typeTop => 'เสื้อ';
+
+  @override
+  String get typePants => 'กางเกง';
+
+  @override
+  String get typeSkirt => 'กระโปรง';
+
+  @override
+  String get typeCoat => 'แจ็คเก็ต';
+
+  @override
+  String get typeSweater => 'เสื้อสเวตเตอร์';
+
+  @override
+  String get styleCasual => 'ลำลอง';
+
+  @override
+  String get styleSweet => 'สวีท';
+
+  @override
+  String get styleCommute => 'ออฟฟิศ';
+
+  @override
+  String get styleSport => 'สปอร์ต';
+
+  @override
+  String get styleMinimal => 'มินิมอล';
+
+  @override
+  String get styleBusiness => 'ธุรกิจ';
+
+  @override
+  String get seasonSpring => 'ใบไม้ผลิ';
+
+  @override
+  String get seasonSummer => 'ฤดูร้อน';
+
+  @override
+  String get seasonAutumn => 'ใบไม้ร่วง';
+
+  @override
+  String get seasonWinter => 'ฤดูหนาว';
+
+  @override
+  String get seasonAll => 'ทุกฤดู';
+
+  @override
+  String get colorBlack => 'ดำ';
+
+  @override
+  String get colorWhite => 'ขาว';
+
+  @override
+  String get colorGray => 'เทา';
+
+  @override
+  String get colorBeige => 'เบจ';
+
+  @override
+  String get colorBrown => 'น้ำตาล';
+
+  @override
+  String get colorRed => 'แดง';
+
+  @override
+  String get colorOrange => 'ส้ม';
+
+  @override
+  String get colorYellow => 'เหลือง';
+
+  @override
+  String get colorPink => 'ชมพู';
+
+  @override
+  String get colorGreen => 'เขียว';
+
+  @override
+  String get colorBlue => 'น้ำเงิน';
+
+  @override
+  String get colorPurple => 'ม่วง';
+
+  @override
+  String get colorDenim => 'ยีนส์';
+
+  @override
+  String clothesCount(int count) {
+    return '$count ชิ้น';
+  }
+
+  @override
+  String get addClothes => 'เพิ่มเสื้อผ้า';
+
+  @override
+  String get fromCamera => 'ถ่ายรูป';
+
+  @override
+  String get fromGallery => 'เลือกจากอัลบั้ม';
+
+  @override
+  String get editClothes => 'แก้ไขเสื้อผ้า';
+
+  @override
+  String get clothesName => 'ชื่อเสื้อผ้า';
+
+  @override
+  String get clothesNameHint => 'เช่น เสื้อเชิ้ตสีขาว';
+
+  @override
+  String get category => 'หมวดหมู่';
+
+  @override
+  String get colorFamily => 'โทนสี';
+
+  @override
+  String get styleTags => 'แท็กสไตล์';
+
+  @override
+  String get season => 'ฤดูกาล';
+
+  @override
+  String get deleteClothes => 'ลบเสื้อผ้า';
+
+  @override
+  String get deleteClothesConfirm =>
+      'หลังลบแล้วเสื้อผ้าชิ้นนี้จะไม่ถูกใช้แนะนำ และไฟล์รูปจะถูกลบด้วย ยืนยันการลบหรือไม่';
+
+  @override
+  String get clothesSaved => 'บันทึกแล้ว';
+
+  @override
+  String get clothesDeleted => 'ลบแล้ว';
+
+  @override
+  String get nameRequired => 'กรุณากรอกชื่อเสื้อผ้า';
+
+  @override
+  String get imageRequired => 'กรุณาเลือกรูปเสื้อผ้าก่อน';
+
+  @override
+  String get styleRequired => 'กรุณาเลือกแท็กสไตล์อย่างน้อยหนึ่งรายการ';
+
+  @override
+  String get addPhotoHint => 'แตะเพื่อเลือกภาพ';
+
+  @override
+  String get recommendTitle => 'แนะนำลุค';
+
+  @override
+  String get wardrobeEmptyTitle => 'ตู้เสื้อผ้ายังว่างอยู่';
+
+  @override
+  String get wardrobeEmptyDesc =>
+      'เพิ่มเสื้อผ้าที่ใส่บ่อยก่อน เพื่อให้ระบบมีข้อมูลแนะนำ';
+
+  @override
+  String get addFirstClothes => 'เพิ่มเสื้อผ้าชิ้นแรก';
+
+  @override
+  String get camPermTitle => 'ต้องการสิทธิ์ใช้กล้อง';
+
+  @override
+  String get camPermDesc => 'ใช้ถ่ายรูปเสื้อผ้าและแสดงลุคซ้อนบนภาพกล้อง';
+
+  @override
+  String get camPermGrant => 'อนุญาตให้ใช้';
+
+  @override
+  String get camPermDenied => 'ยังไม่ได้รับสิทธิ์กล้อง ลองใหม่อีกครั้งได้';
+
+  @override
+  String get camPermPermanentlyDenied =>
+      'สิทธิ์กล้องถูกปิดถาวร กรุณาเปิดในการตั้งค่าระบบ';
+
+  @override
+  String get galleryFailed => 'อ่านรูปภาพไม่สำเร็จ กรุณาลองใหม่';
 }

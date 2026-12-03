@@ -127,6 +127,396 @@ abstract class AppLocalizations {
   /// In zh, this message translates to:
   /// **'我的'**
   String get tabProfile;
+
+  /// No description provided for @save.
+  ///
+  /// In zh, this message translates to:
+  /// **'保存'**
+  String get save;
+
+  /// No description provided for @cancel.
+  ///
+  /// In zh, this message translates to:
+  /// **'取消'**
+  String get cancel;
+
+  /// No description provided for @delete.
+  ///
+  /// In zh, this message translates to:
+  /// **'删除'**
+  String get delete;
+
+  /// No description provided for @retry.
+  ///
+  /// In zh, this message translates to:
+  /// **'重试'**
+  String get retry;
+
+  /// No description provided for @done.
+  ///
+  /// In zh, this message translates to:
+  /// **'完成'**
+  String get done;
+
+  /// No description provided for @goSettings.
+  ///
+  /// In zh, this message translates to:
+  /// **'去设置'**
+  String get goSettings;
+
+  /// No description provided for @all.
+  ///
+  /// In zh, this message translates to:
+  /// **'全部'**
+  String get all;
+
+  /// No description provided for @typeTop.
+  ///
+  /// In zh, this message translates to:
+  /// **'上衣'**
+  String get typeTop;
+
+  /// No description provided for @typePants.
+  ///
+  /// In zh, this message translates to:
+  /// **'裤子'**
+  String get typePants;
+
+  /// No description provided for @typeSkirt.
+  ///
+  /// In zh, this message translates to:
+  /// **'半身裙'**
+  String get typeSkirt;
+
+  /// No description provided for @typeCoat.
+  ///
+  /// In zh, this message translates to:
+  /// **'外套'**
+  String get typeCoat;
+
+  /// No description provided for @typeSweater.
+  ///
+  /// In zh, this message translates to:
+  /// **'毛衣'**
+  String get typeSweater;
+
+  /// No description provided for @styleCasual.
+  ///
+  /// In zh, this message translates to:
+  /// **'休闲'**
+  String get styleCasual;
+
+  /// No description provided for @styleSweet.
+  ///
+  /// In zh, this message translates to:
+  /// **'甜妹'**
+  String get styleSweet;
+
+  /// No description provided for @styleCommute.
+  ///
+  /// In zh, this message translates to:
+  /// **'通勤'**
+  String get styleCommute;
+
+  /// No description provided for @styleSport.
+  ///
+  /// In zh, this message translates to:
+  /// **'运动'**
+  String get styleSport;
+
+  /// No description provided for @styleMinimal.
+  ///
+  /// In zh, this message translates to:
+  /// **'简约'**
+  String get styleMinimal;
+
+  /// No description provided for @styleBusiness.
+  ///
+  /// In zh, this message translates to:
+  /// **'商务'**
+  String get styleBusiness;
+
+  /// No description provided for @seasonSpring.
+  ///
+  /// In zh, this message translates to:
+  /// **'春季'**
+  String get seasonSpring;
+
+  /// No description provided for @seasonSummer.
+  ///
+  /// In zh, this message translates to:
+  /// **'夏季'**
+  String get seasonSummer;
+
+  /// No description provided for @seasonAutumn.
+  ///
+  /// In zh, this message translates to:
+  /// **'秋季'**
+  String get seasonAutumn;
+
+  /// No description provided for @seasonWinter.
+  ///
+  /// In zh, this message translates to:
+  /// **'冬季'**
+  String get seasonWinter;
+
+  /// No description provided for @seasonAll.
+  ///
+  /// In zh, this message translates to:
+  /// **'四季'**
+  String get seasonAll;
+
+  /// No description provided for @colorBlack.
+  ///
+  /// In zh, this message translates to:
+  /// **'黑色'**
+  String get colorBlack;
+
+  /// No description provided for @colorWhite.
+  ///
+  /// In zh, this message translates to:
+  /// **'白色'**
+  String get colorWhite;
+
+  /// No description provided for @colorGray.
+  ///
+  /// In zh, this message translates to:
+  /// **'灰色'**
+  String get colorGray;
+
+  /// No description provided for @colorBeige.
+  ///
+  /// In zh, this message translates to:
+  /// **'米色'**
+  String get colorBeige;
+
+  /// No description provided for @colorBrown.
+  ///
+  /// In zh, this message translates to:
+  /// **'棕色'**
+  String get colorBrown;
+
+  /// No description provided for @colorRed.
+  ///
+  /// In zh, this message translates to:
+  /// **'红色'**
+  String get colorRed;
+
+  /// No description provided for @colorOrange.
+  ///
+  /// In zh, this message translates to:
+  /// **'橙色'**
+  String get colorOrange;
+
+  /// No description provided for @colorYellow.
+  ///
+  /// In zh, this message translates to:
+  /// **'黄色'**
+  String get colorYellow;
+
+  /// No description provided for @colorPink.
+  ///
+  /// In zh, this message translates to:
+  /// **'粉色'**
+  String get colorPink;
+
+  /// No description provided for @colorGreen.
+  ///
+  /// In zh, this message translates to:
+  /// **'绿色'**
+  String get colorGreen;
+
+  /// No description provided for @colorBlue.
+  ///
+  /// In zh, this message translates to:
+  /// **'蓝色'**
+  String get colorBlue;
+
+  /// No description provided for @colorPurple.
+  ///
+  /// In zh, this message translates to:
+  /// **'紫色'**
+  String get colorPurple;
+
+  /// No description provided for @colorDenim.
+  ///
+  /// In zh, this message translates to:
+  /// **'牛仔蓝'**
+  String get colorDenim;
+
+  /// No description provided for @clothesCount.
+  ///
+  /// In zh, this message translates to:
+  /// **'{count} 件衣物'**
+  String clothesCount(int count);
+
+  /// No description provided for @addClothes.
+  ///
+  /// In zh, this message translates to:
+  /// **'添加衣物'**
+  String get addClothes;
+
+  /// No description provided for @fromCamera.
+  ///
+  /// In zh, this message translates to:
+  /// **'拍照'**
+  String get fromCamera;
+
+  /// No description provided for @fromGallery.
+  ///
+  /// In zh, this message translates to:
+  /// **'从相册选择'**
+  String get fromGallery;
+
+  /// No description provided for @editClothes.
+  ///
+  /// In zh, this message translates to:
+  /// **'编辑衣物'**
+  String get editClothes;
+
+  /// No description provided for @clothesName.
+  ///
+  /// In zh, this message translates to:
+  /// **'衣物名称'**
+  String get clothesName;
+
+  /// No description provided for @clothesNameHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'例如：白色衬衫'**
+  String get clothesNameHint;
+
+  /// No description provided for @category.
+  ///
+  /// In zh, this message translates to:
+  /// **'品类'**
+  String get category;
+
+  /// No description provided for @colorFamily.
+  ///
+  /// In zh, this message translates to:
+  /// **'色系'**
+  String get colorFamily;
+
+  /// No description provided for @styleTags.
+  ///
+  /// In zh, this message translates to:
+  /// **'风格标签'**
+  String get styleTags;
+
+  /// No description provided for @season.
+  ///
+  /// In zh, this message translates to:
+  /// **'适穿季节'**
+  String get season;
+
+  /// No description provided for @deleteClothes.
+  ///
+  /// In zh, this message translates to:
+  /// **'删除衣物'**
+  String get deleteClothes;
+
+  /// No description provided for @deleteClothesConfirm.
+  ///
+  /// In zh, this message translates to:
+  /// **'删除后该衣物不再出现在推荐中，图片文件同步清理。确定删除吗？'**
+  String get deleteClothesConfirm;
+
+  /// No description provided for @clothesSaved.
+  ///
+  /// In zh, this message translates to:
+  /// **'已保存'**
+  String get clothesSaved;
+
+  /// No description provided for @clothesDeleted.
+  ///
+  /// In zh, this message translates to:
+  /// **'已删除'**
+  String get clothesDeleted;
+
+  /// No description provided for @nameRequired.
+  ///
+  /// In zh, this message translates to:
+  /// **'请填写衣物名称'**
+  String get nameRequired;
+
+  /// No description provided for @imageRequired.
+  ///
+  /// In zh, this message translates to:
+  /// **'请先选择衣物图片'**
+  String get imageRequired;
+
+  /// No description provided for @styleRequired.
+  ///
+  /// In zh, this message translates to:
+  /// **'请至少选择一个风格标签'**
+  String get styleRequired;
+
+  /// No description provided for @addPhotoHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'点击选择图片'**
+  String get addPhotoHint;
+
+  /// No description provided for @recommendTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'穿搭推荐'**
+  String get recommendTitle;
+
+  /// No description provided for @wardrobeEmptyTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'衣橱还是空的'**
+  String get wardrobeEmptyTitle;
+
+  /// No description provided for @wardrobeEmptyDesc.
+  ///
+  /// In zh, this message translates to:
+  /// **'先添加几件常穿的衣物，推荐才有素材'**
+  String get wardrobeEmptyDesc;
+
+  /// No description provided for @addFirstClothes.
+  ///
+  /// In zh, this message translates to:
+  /// **'添加第一件衣物'**
+  String get addFirstClothes;
+
+  /// No description provided for @camPermTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'需要相机权限'**
+  String get camPermTitle;
+
+  /// No description provided for @camPermDesc.
+  ///
+  /// In zh, this message translates to:
+  /// **'用于拍摄衣物照片，并在相机预览页叠加穿搭贴图'**
+  String get camPermDesc;
+
+  /// No description provided for @camPermGrant.
+  ///
+  /// In zh, this message translates to:
+  /// **'允许使用'**
+  String get camPermGrant;
+
+  /// No description provided for @camPermDenied.
+  ///
+  /// In zh, this message translates to:
+  /// **'未获得相机权限，可稍后重试'**
+  String get camPermDenied;
+
+  /// No description provided for @camPermPermanentlyDenied.
+  ///
+  /// In zh, this message translates to:
+  /// **'相机权限已被永久拒绝，请到系统设置中开启'**
+  String get camPermPermanentlyDenied;
+
+  /// No description provided for @galleryFailed.
+  ///
+  /// In zh, this message translates to:
+  /// **'图片读取失败，请重试'**
+  String get galleryFailed;
 }
 
 class _AppLocalizationsDelegate
