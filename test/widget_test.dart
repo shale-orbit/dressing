@@ -1,6 +1,5 @@
 import 'package:dressing/app.dart';
 import 'package:dressing/features/shell/widgets/app_bottom_nav.dart';
-import 'package:dressing/features/wardrobe/wardrobe_page.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
