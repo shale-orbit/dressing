@@ -3,6 +3,7 @@ import 'package:flutter/widgets.dart';
 import 'data/repositories/clothes_repository.dart';
 import 'data/repositories/favorites_repository.dart';
 import 'data/repositories/prefs_repository.dart';
+import 'data/services/image_service.dart';
 
 /// 全局数据依赖注入（仓库实例在 main 中创建，生命周期与应用一致）
 class AppScope extends InheritedWidget {
@@ -11,12 +12,14 @@ class AppScope extends InheritedWidget {
     required this.clothes,
     required this.favorites,
     required this.prefs,
+    required this.images,
     required super.child,
   });
 
   final ClothesRepository clothes;
   final FavoritesRepository favorites;
   final PrefsRepository prefs;
+  final ImageService images;
 
   static AppScope of(BuildContext context) {
     final scope = context.dependOnInheritedWidgetOfExactType<AppScope>();
@@ -28,5 +31,6 @@ class AppScope extends InheritedWidget {
   bool updateShouldNotify(AppScope oldWidget) =>
       clothes != oldWidget.clothes ||
       favorites != oldWidget.favorites ||
-      prefs != oldWidget.prefs;
+      prefs != oldWidget.prefs ||
+      images != oldWidget.images;
 }
