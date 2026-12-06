@@ -113,13 +113,13 @@ abstract class AppLocalizations {
   /// No description provided for @tabWardrobe.
   ///
   /// In zh, this message translates to:
-  /// **'衣橱'**
+  /// **'衣物库'**
   String get tabWardrobe;
 
   /// No description provided for @tabFavorites.
   ///
   /// In zh, this message translates to:
-  /// **'收藏'**
+  /// **'收藏夹'**
   String get tabFavorites;
 
   /// No description provided for @tabProfile.
@@ -137,13 +137,13 @@ abstract class AppLocalizations {
   /// No description provided for @homeSubtitle.
   ///
   /// In zh, this message translates to:
-  /// **'从衣橱挑一件单品，看看能搭出什么'**
+  /// **'记录衣物，找到今日搭配'**
   String get homeSubtitle;
 
   /// No description provided for @quickWardrobe.
   ///
   /// In zh, this message translates to:
-  /// **'我的衣橱'**
+  /// **'我的衣物库'**
   String get quickWardrobe;
 
   /// No description provided for @quickRecommend.
@@ -155,7 +155,7 @@ abstract class AppLocalizations {
   /// No description provided for @quickFavorites.
   ///
   /// In zh, this message translates to:
-  /// **'收藏搭配'**
+  /// **'我的收藏夹'**
   String get quickFavorites;
 
   /// No description provided for @wardrobeOverview.
@@ -169,6 +169,24 @@ abstract class AppLocalizations {
   /// In zh, this message translates to:
   /// **'查看全部'**
   String get viewAll;
+
+  /// No description provided for @manageClothes.
+  ///
+  /// In zh, this message translates to:
+  /// **'管理衣物'**
+  String get manageClothes;
+
+  /// No description provided for @chooseStyle.
+  ///
+  /// In zh, this message translates to:
+  /// **'选择风格'**
+  String get chooseStyle;
+
+  /// No description provided for @viewFavorites.
+  ///
+  /// In zh, this message translates to:
+  /// **'查看收藏'**
+  String get viewFavorites;
 
   /// No description provided for @save.
   ///
@@ -710,11 +728,53 @@ abstract class AppLocalizations {
   /// **'按品类筛选'**
   String get filterCategory;
 
+  /// No description provided for @filterStyle.
+  ///
+  /// In zh, this message translates to:
+  /// **'风格'**
+  String get filterStyle;
+
   /// No description provided for @profileName.
   ///
   /// In zh, this message translates to:
   /// **'妙搭用户'**
   String get profileName;
+
+  /// No description provided for @editNickname.
+  ///
+  /// In zh, this message translates to:
+  /// **'修改昵称'**
+  String get editNickname;
+
+  /// No description provided for @nicknameLabel.
+  ///
+  /// In zh, this message translates to:
+  /// **'昵称'**
+  String get nicknameLabel;
+
+  /// No description provided for @nicknameHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'请输入昵称'**
+  String get nicknameHint;
+
+  /// No description provided for @nicknameUpdated.
+  ///
+  /// In zh, this message translates to:
+  /// **'昵称已更新'**
+  String get nicknameUpdated;
+
+  /// No description provided for @changeAvatar.
+  ///
+  /// In zh, this message translates to:
+  /// **'更换头像'**
+  String get changeAvatar;
+
+  /// No description provided for @avatarUpdated.
+  ///
+  /// In zh, this message translates to:
+  /// **'头像已更新'**
+  String get avatarUpdated;
 
   /// No description provided for @statClothes.
   ///

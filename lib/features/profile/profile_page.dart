@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 
 import '../../app_scope.dart';
@@ -5,6 +7,7 @@ import '../../core/i18n/enum_labels.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/common.dart';
+import '../../core/widgets/image_pick_sheet.dart';
 import '../../data/models/enums.dart';
 import '../../data/models/user_pref.dart';
 import '../../l10n/app_localizations.dart';
@@ -54,6 +57,65 @@ class _ProfilePageState extends State<ProfilePage> {
     AppScope.read(context).prefs.update(
           (pref) => pref.copyWith(language: language),
         );
+  }
+
+  /// 更换头像：选图 → 落到 avatars 目录 → 写回偏好 → 清理旧文件
+  Future<void> _changeAvatar() async {
+    final scope = AppScope.read(context);
+    final file = await ImagePickSheet.pick(context);
+    if (file == null) return;
+    final oldName = scope.prefs.value.avatarName;
+    final name = await scope.images.saveAvatar(file);
+    await scope.prefs.update((pref) => pref.copyWith(avatarName: name));
+    if (oldName.isNotEmpty && oldName != name) {
+      await scope.images.deleteAvatar(oldName);
+    }
+    if (!mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text(AppLocalizations.of(context).avatarUpdated)),
+    );
+  }
+
+  /// 修改昵称：留空则回退到默认名称
+  Future<void> _editNickname() async {
+    final l10n = AppLocalizations.of(context);
+    final prefs = AppScope.read(context).prefs;
+    final initial = prefs.value.nickname;
+    var text = initial;
+    final result = await showDialog<String>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        title: Text(l10n.editNickname),
+        content: TextFormField(
+          initialValue: initial,
+          autofocus: true,
+          maxLength: 16,
+          textInputAction: TextInputAction.done,
+          decoration: InputDecoration(
+            labelText: l10n.nicknameLabel,
+            hintText: l10n.nicknameHint,
+          ),
+          onChanged: (value) => text = value,
+          onFieldSubmitted: (value) => Navigator.pop(dialogContext, value.trim()),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(dialogContext),
+            child: Text(l10n.cancel),
+          ),
+          TextButton(
+            onPressed: () => Navigator.pop(dialogContext, text.trim()),
+            child: Text(l10n.save),
+          ),
+        ],
+      ),
+    );
+    if (result == null) return;
+    await prefs.update((pref) => pref.copyWith(nickname: result));
+    if (!mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text(l10n.nicknameUpdated)),
+    );
   }
 
   Future<void> _clearCache() async {
@@ -175,29 +237,45 @@ class _ProfilePageState extends State<ProfilePage> {
         children: [
           Row(
             children: [
-              Container(
-                width: 56,
-                height: 56,
-                decoration: const BoxDecoration(
-                  color: AppColors.accent,
-                  shape: BoxShape.circle,
-                ),
-                child: const Icon(
-                  Icons.person_rounded,
-                  size: 30,
-                  color: AppColors.accentInk,
-                ),
-              ),
+              _avatar(l10n, pref),
               const SizedBox(width: 14),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(
-                      l10n.profileName,
-                      style: Theme.of(context).textTheme.titleLarge,
+                    InkWell(
+                      onTap: _editNickname,
+                      borderRadius: BorderRadius.circular(8),
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 2,
+                          vertical: 2,
+                        ),
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Flexible(
+                              child: Text(
+                                pref.nickname.isEmpty
+                                    ? l10n.profileName
+                                    : pref.nickname,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style:
+                                    Theme.of(context).textTheme.titleLarge,
+                              ),
+                            ),
+                            const SizedBox(width: 6),
+                            const Icon(
+                              Icons.edit_rounded,
+                              size: 15,
+                              color: AppColors.inkFaint,
+                            ),
+                          ],
+                        ),
+                      ),
                     ),
-                    const SizedBox(height: 4),
+                    const SizedBox(height: 2),
                     Text(
                       pref.isThai ? l10n.langTh : l10n.langZh,
                       style: Theme.of(context).textTheme.bodySmall,
@@ -221,6 +299,69 @@ class _ProfilePageState extends State<ProfilePage> {
             ],
           ),
         ],
+      ),
+    );
+  }
+
+  /// 头像：有自定义图片就显示图片，否则用默认图标；点击可更换
+  Widget _avatar(AppLocalizations l10n, UserPref pref) {
+    final images = AppScope.of(context).images;
+    File? file;
+    if (pref.avatarName.isNotEmpty) {
+      final candidate = images.avatarFile(pref.avatarName);
+      if (candidate.existsSync()) file = candidate;
+    }
+    final colors = Theme.of(context).colorScheme;
+    final isLight = colors.brightness == Brightness.light;
+
+    return Tooltip(
+      message: l10n.changeAvatar,
+      child: InkWell(
+        onTap: _changeAvatar,
+        customBorder: const CircleBorder(),
+        child: SizedBox(
+          width: 58,
+          height: 58,
+          child: Stack(
+            clipBehavior: Clip.none,
+            children: [
+              ClipOval(
+                child: Container(
+                  width: 56,
+                  height: 56,
+                  color: AppColors.accent,
+                  child: file != null
+                      ? Image.file(file, fit: BoxFit.cover, cacheWidth: 168)
+                      : const Icon(
+                          Icons.person_rounded,
+                          size: 30,
+                          color: AppColors.accentInk,
+                        ),
+                ),
+              ),
+              Positioned(
+                right: 0,
+                bottom: 0,
+                child: Container(
+                  width: 20,
+                  height: 20,
+                  decoration: BoxDecoration(
+                    color: colors.surface,
+                    shape: BoxShape.circle,
+                    border: Border.all(
+                      color: isLight ? AppColors.line : AppColors.darkLine,
+                    ),
+                  ),
+                  child: const Icon(
+                    Icons.edit_rounded,
+                    size: 11,
+                    color: AppColors.accentDeep,
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
       ),
     );
   }

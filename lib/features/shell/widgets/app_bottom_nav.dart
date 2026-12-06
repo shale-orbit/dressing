@@ -15,11 +15,27 @@ class AppBottomNav extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final colors = Theme.of(context).colorScheme;
-    final items = <({IconData icon, String label})>[
-      (icon: Icons.home_rounded, label: l10n.tabHome),
-      (icon: Icons.checkroom_rounded, label: l10n.tabWardrobe),
-      (icon: Icons.bookmark_rounded, label: l10n.tabFavorites),
-      (icon: Icons.person_rounded, label: l10n.tabProfile),
+    final items = <({IconData icon, IconData selectedIcon, String label})>[
+      (
+        icon: Icons.home_outlined,
+        selectedIcon: Icons.home_rounded,
+        label: l10n.tabHome,
+      ),
+      (
+        icon: Icons.checkroom_rounded,
+        selectedIcon: Icons.checkroom_rounded,
+        label: l10n.tabWardrobe,
+      ),
+      (
+        icon: Icons.favorite_border_rounded,
+        selectedIcon: Icons.favorite_rounded,
+        label: l10n.tabFavorites,
+      ),
+      (
+        icon: Icons.person_outline_rounded,
+        selectedIcon: Icons.person_rounded,
+        label: l10n.tabProfile,
+      ),
     ];
 
     return Padding(
@@ -45,6 +61,7 @@ class AppBottomNav extends StatelessWidget {
               Expanded(
                 child: _NavItem(
                   icon: items[i].icon,
+                  selectedIcon: items[i].selectedIcon,
                   label: items[i].label,
                   selected: i == index,
                   onTap: () => onTap(i),
@@ -60,12 +77,14 @@ class AppBottomNav extends StatelessWidget {
 class _NavItem extends StatelessWidget {
   const _NavItem({
     required this.icon,
+    required this.selectedIcon,
     required this.label,
     required this.selected,
     required this.onTap,
   });
 
   final IconData icon;
+  final IconData selectedIcon;
   final String label;
   final bool selected;
   final VoidCallback onTap;
@@ -97,7 +116,7 @@ class _NavItem extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             children: [
               Icon(
-                icon,
+                selected ? selectedIcon : icon,
                 size: 22,
                 color: selected ? activeColor : AppColors.inkFaint,
               ),

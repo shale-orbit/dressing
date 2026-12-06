@@ -22,7 +22,8 @@ class FavoritesPage extends StatefulWidget {
 }
 
 class _FavoritesPageState extends State<FavoritesPage> {
-  ClothesType? _filter;
+  ClothesType? _filterType;
+  StyleType? _filterStyle;
 
   /// 由衣物 ID 还原单品（衣物可能已被软删除，仍保留品类信息）
   List<Clothes> _itemsOf(CollectMatch match) {
@@ -36,9 +37,13 @@ class _FavoritesPageState extends State<FavoritesPage> {
   }
 
   bool _matchesFilter(CollectMatch match) {
-    final filter = _filter;
-    if (filter == null) return true;
-    return _itemsOf(match).any((e) => e.type == filter);
+    final type = _filterType;
+    if (type != null && !_itemsOf(match).any((e) => e.type == type)) {
+      return false;
+    }
+    final style = _filterStyle;
+    if (style != null && match.styleType != style) return false;
+    return true;
   }
 
   Future<void> _remove(CollectMatch match) async {
@@ -88,18 +93,53 @@ class _FavoritesPageState extends State<FavoritesPage> {
                     title: l10n.tabFavorites,
                     subtitle: l10n.favoritesCount(shown.length),
                   ),
-                  _filterRow(l10n),
+                  _filterGroup(
+                    label: l10n.category,
+                    pills: [
+                      SelectPill(
+                        label: l10n.all,
+                        selected: _filterType == null,
+                        dense: true,
+                        onTap: () => setState(() => _filterType = null),
+                      ),
+                      for (final type in ClothesType.values)
+                        SelectPill(
+                          label: type.label(l10n),
+                          selected: _filterType == type,
+                          dense: true,
+                          onTap: () => setState(() => _filterType = type),
+                        ),
+                    ],
+                  ),
+                  _filterGroup(
+                    label: l10n.filterStyle,
+                    pills: [
+                      SelectPill(
+                        label: l10n.allStyles,
+                        selected: _filterStyle == null,
+                        dense: true,
+                        onTap: () => setState(() => _filterStyle = null),
+                      ),
+                      for (final style in StyleType.values)
+                        SelectPill(
+                          label: style.label(l10n),
+                          selected: _filterStyle == style,
+                          dense: true,
+                          onTap: () => setState(() => _filterStyle = style),
+                        ),
+                    ],
+                  ),
                   const SizedBox(height: 4),
                   Expanded(
                     child: all.isEmpty
                         ? EmptyState(
-                            icon: Icons.bookmark_border_rounded,
+                            icon: Icons.favorite_border_rounded,
                             title: l10n.favoritesEmptyTitle,
                             description: l10n.favoritesEmptyDesc,
                           )
                         : shown.isEmpty
                             ? EmptyState(
-                                icon: Icons.filter_alt_off_rounded,
+                                icon: Icons.favorite_border_rounded,
                                 title: l10n.favoritesEmptyTitle,
                                 description: l10n.favoritesEmptyDesc,
                               )
@@ -129,28 +169,34 @@ class _FavoritesPageState extends State<FavoritesPage> {
     );
   }
 
-  Widget _filterRow(AppLocalizations l10n) {
+  /// 一行筛选：左侧维度名称 + 横向滚动的胶囊组
+  Widget _filterGroup({required String label, required List<Widget> pills}) {
     return SizedBox(
-      height: 44,
-      child: ListView(
-        scrollDirection: Axis.horizontal,
-        padding: const EdgeInsets.symmetric(horizontal: 20),
+      height: 42,
+      child: Row(
         children: [
-          SelectPill(
-            label: l10n.all,
-            selected: _filter == null,
-            dense: true,
-            onTap: () => setState(() => _filter = null),
-          ),
-          for (final type in ClothesType.values) ...[
-            const SizedBox(width: 8),
-            SelectPill(
-              label: type.label(l10n),
-              selected: _filter == type,
-              dense: true,
-              onTap: () => setState(() => _filter = type),
+          Padding(
+            padding: const EdgeInsets.only(left: 20),
+            child: Text(
+              label,
+              style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                    fontWeight: FontWeight.w600,
+                  ),
             ),
-          ],
+          ),
+          const SizedBox(width: 12),
+          Expanded(
+            child: ListView(
+              scrollDirection: Axis.horizontal,
+              padding: const EdgeInsets.only(right: 20),
+              children: [
+                for (var i = 0; i < pills.length; i++) ...[
+                  if (i > 0) const SizedBox(width: 8),
+                  Center(child: pills[i]),
+                ],
+              ],
+            ),
+          ),
         ],
       ),
     );
@@ -247,7 +293,7 @@ class _FavoriteCard extends StatelessWidget {
                     Expanded(
                       child: OutlinedButton.icon(
                         onPressed: onRemove,
-                        icon: const Icon(Icons.bookmark_remove_outlined,
+                        icon: const Icon(Icons.favorite_border_rounded,
                             size: 18),
                         label: Text(l10n.removeFavorite),
                         style: OutlinedButton.styleFrom(

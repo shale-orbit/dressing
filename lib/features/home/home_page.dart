@@ -1,25 +1,21 @@
 import 'package:flutter/material.dart';
-import 'package:hive_flutter/hive_flutter.dart';
 
 import '../../app_scope.dart';
-import '../../core/i18n/enum_labels.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_theme.dart';
-import '../../core/widgets/clothes_image.dart';
-import '../../core/widgets/common.dart';
 import '../../data/models/clothes.dart';
-import '../../data/models/collect_match.dart';
 import '../../l10n/app_localizations.dart';
 import '../recommend/recommend_page.dart';
 
-/// 首页：快捷入口 + 衣橱概览
+/// 首页：品牌标题卡 + 三个整行入口
 class HomePage extends StatelessWidget {
   const HomePage({super.key, required this.onOpenTab});
 
-  /// 切换底部 Tab：0 首页 / 1 衣橱 / 2 收藏 / 3 我的
+  /// 切换底部 Tab：0 首页 / 1 衣物库 / 2 收藏夹 / 3 我的
   final ValueChanged<int> onOpenTab;
 
-  void _openRecommend(BuildContext context, List<Clothes> wardrobe) {
+  void _openRecommend(BuildContext context) {
+    final List<Clothes> wardrobe = AppScope.of(context).clothes.active;
     if (wardrobe.isEmpty) {
       onOpenTab(1);
       return;
@@ -33,264 +29,193 @@ class HomePage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    final scope = AppScope.of(context);
 
-    return ValueListenableBuilder<Box<Clothes>>(
-      valueListenable: scope.clothes.listenable,
-      builder: (context, _, _) {
-        return ValueListenableBuilder<Box<CollectMatch>>(
-          valueListenable: scope.favorites.listenable,
-          builder: (context, _, _) {
-            final wardrobe = scope.clothes.active;
-            return SafeArea(
-              bottom: false,
-              child: ListView(
-                padding: const EdgeInsets.fromLTRB(20, 8, 20, 28),
-                children: [
-                  PageHeader(
-                    title: l10n.homeGreeting,
-                    subtitle: l10n.homeSubtitle,
-                    padding: EdgeInsets.zero,
-                  ),
-                  const SizedBox(height: 20),
-                  Row(
-                    children: [
-                      Expanded(
-                        child: _QuickTile(
-                          icon: Icons.checkroom_rounded,
-                          label: l10n.quickWardrobe,
-                          caption: l10n.clothesCount(wardrobe.length),
-                          onTap: () => onOpenTab(1),
-                        ),
-                      ),
-                      const SizedBox(width: 12),
-                      Expanded(
-                        child: _QuickTile(
-                          icon: Icons.auto_awesome_rounded,
-                          label: l10n.quickRecommend,
-                          onTap: () => _openRecommend(context, wardrobe),
-                          highlighted: true,
-                        ),
-                      ),
-                      const SizedBox(width: 12),
-                      Expanded(
-                        child: _QuickTile(
-                          icon: Icons.bookmark_rounded,
-                          label: l10n.quickFavorites,
-                          caption: l10n.favoritesCount(scope.favorites.count),
-                          onTap: () => onOpenTab(2),
-                        ),
-                      ),
-                    ],
-                  ),
-                  const SizedBox(height: 28),
-                  Row(
-                    children: [
-                      Expanded(
-                        child: Text(
-                          l10n.wardrobeOverview,
-                          style: Theme.of(context).textTheme.titleLarge,
-                        ),
-                      ),
-                      TextButton(
-                        onPressed: () => onOpenTab(1),
-                        child: Text(l10n.viewAll),
-                      ),
-                    ],
-                  ),
-                  const SizedBox(height: 8),
-                  if (wardrobe.isEmpty)
-                    SizedBox(
-                      height: 260,
-                      child: EmptyState(
-                        icon: Icons.checkroom_rounded,
-                        title: l10n.wardrobeEmptyTitle,
-                        description: l10n.wardrobeEmptyDesc,
-                        actionLabel: l10n.addFirstClothes,
-                        onAction: () => onOpenTab(1),
-                      ),
-                    )
-                  else
-                    SizedBox(
-                      height: 176,
-                      child: ListView.separated(
-                        scrollDirection: Axis.horizontal,
-                        itemCount: wardrobe.length > 8 ? 8 : wardrobe.length,
-                        separatorBuilder: (_, _) => const SizedBox(width: 12),
-                        itemBuilder: (context, index) {
-                          final item = wardrobe[index];
-                          return _ClothesPreview(
-                            clothes: item,
-                            onTap: () => Navigator.push<void>(
-                              context,
-                              MaterialPageRoute(
-                                builder: (_) => RecommendPage(anchor: item),
-                              ),
-                            ),
-                          );
-                        },
-                      ),
-                    ),
-                ],
-              ),
-            );
-          },
-        );
-      },
+    return SafeArea(
+      bottom: false,
+      child: ListView(
+        padding: const EdgeInsets.fromLTRB(20, 10, 20, 28),
+        children: [
+          _hero(context, l10n),
+          const SizedBox(height: 22),
+          _EntryCard(
+            icon: Icons.checkroom_rounded,
+            title: l10n.quickWardrobe,
+            subtitle: l10n.manageClothes,
+            onTap: () => onOpenTab(1),
+          ),
+          const SizedBox(height: 14),
+          _EntryCard(
+            icon: Icons.auto_awesome_rounded,
+            title: l10n.quickRecommend,
+            subtitle: l10n.chooseStyle,
+            onTap: () => _openRecommend(context),
+          ),
+          const SizedBox(height: 14),
+          _EntryCard(
+            icon: Icons.favorite_rounded,
+            title: l10n.quickFavorites,
+            subtitle: l10n.viewFavorites,
+            onTap: () => onOpenTab(2),
+          ),
+        ],
+      ),
     );
   }
-}
 
-class _QuickTile extends StatelessWidget {
-  const _QuickTile({
-    required this.icon,
-    required this.label,
-    required this.onTap,
-    this.caption,
-    this.highlighted = false,
-  });
-
-  final IconData icon;
-  final String label;
-  final String? caption;
-  final VoidCallback onTap;
-  final bool highlighted;
-
-  @override
-  Widget build(BuildContext context) {
+  Widget _hero(BuildContext context, AppLocalizations l10n) {
     final colors = Theme.of(context).colorScheme;
     final isLight = colors.brightness == Brightness.light;
-    final bg = highlighted
-        ? (isLight ? AppColors.accentSoft : AppColors.accent.withValues(alpha: .16))
-        : colors.surface;
-    final radius = BorderRadius.circular(AppRadii.lg);
 
-    return Material(
-      color: bg,
-      borderRadius: radius,
-      child: InkWell(
-        onTap: onTap,
-        borderRadius: radius,
-        child: Container(
-          height: 118,
-          padding: const EdgeInsets.all(14),
-          decoration: BoxDecoration(
-            borderRadius: radius,
-            border: Border.all(
-              color: highlighted
-                  ? AppColors.accent.withValues(alpha: .55)
-                  : (isLight ? AppColors.line : AppColors.darkLine),
-            ),
+    return Container(
+      padding: const EdgeInsets.fromLTRB(24, 28, 24, 28),
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(AppRadii.xl),
+        gradient: LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: isLight
+              ? const [AppColors.accentSoft, AppColors.surface]
+              : [AppColors.darkSurfaceAlt, AppColors.darkSurface],
+        ),
+        border: Border.all(
+          color: isLight ? AppColors.line : AppColors.darkLine,
+        ),
+        boxShadow: softShadow,
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            l10n.appTitle,
+            style: Theme.of(context).textTheme.displaySmall?.copyWith(
+                  fontSize: 40,
+                  height: 1.12,
+                  fontWeight: FontWeight.w800,
+                  letterSpacing: -1.2,
+                ),
           ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
+          const SizedBox(height: 14),
+          // 副标题：文字下方压一条浅色高亮条，呼应手稿的荧光标记效果
+          Stack(
+            clipBehavior: Clip.none,
             children: [
-              Icon(
-                icon,
-                size: 24,
-                color: highlighted ? AppColors.accentDeep : colors.onSurface,
-              ),
-              const Spacer(),
-              Text(
-                label,
-                maxLines: 2,
-                overflow: TextOverflow.ellipsis,
-                style: const TextStyle(
-                  fontSize: 13.5,
-                  fontWeight: FontWeight.w600,
-                  height: 1.25,
+              Positioned(
+                left: -6,
+                right: 52,
+                top: 13,
+                bottom: 0,
+                child: DecoratedBox(
+                  decoration: BoxDecoration(
+                    color: AppColors.accent.withValues(
+                      alpha: isLight ? .18 : .24,
+                    ),
+                    borderRadius: BorderRadius.circular(3),
+                  ),
                 ),
               ),
-              if (caption != null) ...[
-                const SizedBox(height: 3),
-                Text(
-                  caption!,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: Theme.of(context).textTheme.labelSmall,
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 2, vertical: 1),
+                child: Text(
+                  l10n.homeSubtitle,
+                  style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+                        fontWeight: FontWeight.w600,
+                      ),
                 ),
-              ],
+              ),
             ],
           ),
-        ),
+        ],
       ),
     );
   }
 }
 
-class _ClothesPreview extends StatelessWidget {
-  const _ClothesPreview({
-    required this.clothes,
+/// 整行入口卡：左侧圆角图标 + 标题副标题 + 右侧箭头
+class _EntryCard extends StatelessWidget {
+  const _EntryCard({
+    required this.icon,
+    required this.title,
+    required this.subtitle,
     required this.onTap,
   });
 
-  final Clothes clothes;
+  final IconData icon;
+  final String title;
+  final String subtitle;
   final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
     final colors = Theme.of(context).colorScheme;
-    final radius = BorderRadius.circular(AppRadii.md);
-    final l10n = AppLocalizations.of(context);
+    final isLight = colors.brightness == Brightness.light;
+    final radius = BorderRadius.circular(AppRadii.lg);
 
-    return SizedBox(
-      width: 120,
-      child: Material(
-        color: colors.surface,
+    return Material(
+      color: colors.surface,
+      borderRadius: radius,
+      child: InkWell(
+        onTap: onTap,
         borderRadius: radius,
-        child: InkWell(
-          onTap: onTap,
-          borderRadius: radius,
-          child: Container(
-            decoration: BoxDecoration(
-              borderRadius: radius,
-              border: Border.all(
-                color: colors.brightness == Brightness.light
-                    ? AppColors.line
-                    : AppColors.darkLine,
+        child: Container(
+          padding: const EdgeInsets.fromLTRB(14, 16, 16, 16),
+          decoration: BoxDecoration(
+            borderRadius: radius,
+            border: Border.all(
+              color: isLight ? AppColors.line : AppColors.darkLine,
+            ),
+            boxShadow: softShadow,
+          ),
+          child: Row(
+            children: [
+              Container(
+                width: 52,
+                height: 52,
+                decoration: BoxDecoration(
+                  color: isLight
+                      ? AppColors.accentSoft
+                      : AppColors.accent.withValues(alpha: .14),
+                  borderRadius: BorderRadius.circular(AppRadii.md),
+                  border: Border.all(
+                    color: AppColors.accent.withValues(alpha: isLight ? .5 : .3),
+                  ),
+                ),
+                child: Icon(
+                  icon,
+                  size: 26,
+                  color: isLight ? AppColors.accentDeep : AppColors.accent,
+                ),
               ),
-            ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Expanded(
-                  child: ClipRRect(
-                    borderRadius: const BorderRadius.vertical(
-                      top: Radius.circular(AppRadii.md),
+              const SizedBox(width: 16),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      title,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: Theme.of(context)
+                          .textTheme
+                          .titleLarge
+                          ?.copyWith(fontWeight: FontWeight.w700),
                     ),
-                    child: SizedBox.expand(
-                      child: ClothesImage(
-                        thumbName: clothes.thumbPath,
-                        imgName: clothes.imgPath,
-                        cacheWidth: 240,
-                      ),
+                    const SizedBox(height: 4),
+                    Text(
+                      subtitle,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: Theme.of(context).textTheme.bodySmall,
                     ),
-                  ),
+                  ],
                 ),
-                Padding(
-                  padding: const EdgeInsets.fromLTRB(10, 8, 10, 10),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        clothes.name,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: const TextStyle(
-                          fontSize: 12.5,
-                          fontWeight: FontWeight.w600,
-                        ),
-                      ),
-                      const SizedBox(height: 2),
-                      Text(
-                        clothes.type.label(l10n),
-                        style: Theme.of(context).textTheme.labelSmall,
-                      ),
-                    ],
-                  ),
-                ),
-              ],
-            ),
+              ),
+              const SizedBox(width: 8),
+              Icon(
+                Icons.chevron_right_rounded,
+                size: 24,
+                color: isLight ? AppColors.inkFaint : AppColors.darkInkMuted,
+              ),
+            ],
           ),
         ),
       ),

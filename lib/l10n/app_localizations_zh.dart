@@ -16,10 +16,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get tabHome => '首页';
 
   @override
-  String get tabWardrobe => '衣橱';
+  String get tabWardrobe => '衣物库';
 
   @override
-  String get tabFavorites => '收藏';
+  String get tabFavorites => '收藏夹';
 
   @override
   String get tabProfile => '我的';
@@ -28,22 +28,31 @@ class AppLocalizationsZh extends AppLocalizations {
   String get homeGreeting => '今天穿点什么？';
 
   @override
-  String get homeSubtitle => '从衣橱挑一件单品，看看能搭出什么';
+  String get homeSubtitle => '记录衣物，找到今日搭配';
 
   @override
-  String get quickWardrobe => '我的衣橱';
+  String get quickWardrobe => '我的衣物库';
 
   @override
   String get quickRecommend => '穿搭推荐';
 
   @override
-  String get quickFavorites => '收藏搭配';
+  String get quickFavorites => '我的收藏夹';
 
   @override
   String get wardrobeOverview => '衣橱概览';
 
   @override
   String get viewAll => '查看全部';
+
+  @override
+  String get manageClothes => '管理衣物';
+
+  @override
+  String get chooseStyle => '选择风格';
+
+  @override
+  String get viewFavorites => '查看收藏';
 
   @override
   String get save => '保存';
@@ -328,7 +337,28 @@ class AppLocalizationsZh extends AppLocalizations {
   String get filterCategory => '按品类筛选';
 
   @override
+  String get filterStyle => '风格';
+
+  @override
   String get profileName => '妙搭用户';
+
+  @override
+  String get editNickname => '修改昵称';
+
+  @override
+  String get nicknameLabel => '昵称';
+
+  @override
+  String get nicknameHint => '请输入昵称';
+
+  @override
+  String get nicknameUpdated => '昵称已更新';
+
+  @override
+  String get changeAvatar => '更换头像';
+
+  @override
+  String get avatarUpdated => '头像已更新';
 
   @override
   String get statClothes => '衣物';

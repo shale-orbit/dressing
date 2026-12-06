@@ -9,6 +9,8 @@ class UserPref {
     required this.height,
     required this.weight,
     required this.language,
+    this.nickname = '',
+    this.avatarName = '',
   });
 
   factory UserPref.defaults() => const UserPref(
@@ -48,6 +50,12 @@ class UserPref {
   /// 界面语言：zh / th
   final String language;
 
+  /// 自定义昵称，空串表示使用默认名称
+  final String nickname;
+
+  /// 头像文件名（保存在 ImageService.avatarsDir），空串表示使用默认图标
+  final String avatarName;
+
   bool get isThai => language == th;
 
   /// 上次风格对应的枚举，'all' 时返回 null
@@ -63,6 +71,8 @@ class UserPref {
     int? height,
     int? weight,
     String? language,
+    String? nickname,
+    String? avatarName,
   }) {
     return UserPref(
       selectedStyles: selectedStyles ?? this.selectedStyles,
@@ -71,6 +81,8 @@ class UserPref {
       height: height ?? this.height,
       weight: weight ?? this.weight,
       language: language ?? this.language,
+      nickname: nickname ?? this.nickname,
+      avatarName: avatarName ?? this.avatarName,
     );
   }
 }

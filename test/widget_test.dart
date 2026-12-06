@@ -20,7 +20,7 @@ void main() {
     await tester.tap(
       find.descendant(
         of: find.byType(AppBottomNav),
-        matching: find.text('衣橱'),
+        matching: find.text('衣物库'),
       ),
     );
     await tester.pumpAndSettle();

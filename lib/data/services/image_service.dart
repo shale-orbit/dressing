@@ -9,7 +9,8 @@ import 'package:path_provider/path_provider.dart';
 /// 衣物图片落地、缩略图生成与文件清理。
 ///
 /// 数据库只存文件名，文件统一放在应用私有目录下：
-/// images（原图）/ thumbs（缩略图）/ snapshots（收藏快照）/ matches（拼版图）/ shots（预览截图）
+/// images（原图）/ thumbs（缩略图）/ snapshots（收藏快照）/ matches（拼版图）/
+/// shots（预览截图）/ avatars（用户头像）
 class ImageService {
   ImageService.forRoot(this.root);
 
@@ -31,9 +32,17 @@ class ImageService {
   Directory get snapshotsDir => Directory(p.join(root.path, 'snapshots'));
   Directory get matchesDir => Directory(p.join(root.path, 'matches'));
   Directory get shotsDir => Directory(p.join(root.path, 'shots'));
+  Directory get avatarsDir => Directory(p.join(root.path, 'avatars'));
 
   Future<void> _ensureDirs() async {
-    for (final dir in [imagesDir, thumbsDir, snapshotsDir, matchesDir, shotsDir]) {
+    for (final dir in [
+      imagesDir,
+      thumbsDir,
+      snapshotsDir,
+      matchesDir,
+      shotsDir,
+      avatarsDir,
+    ]) {
       await dir.create(recursive: true);
     }
   }
@@ -43,6 +52,7 @@ class ImageService {
   File snapshotFile(String name) => File(p.join(snapshotsDir.path, name));
   File matchFile(String name) => File(p.join(matchesDir.path, name));
   File shotFile(String name) => File(p.join(shotsDir.path, name));
+  File avatarFile(String name) => File(p.join(avatarsDir.path, name));
 
   /// 读取缩略图，缺失时回退到原图，避免清缓存后出现空白
   File? displayFile(String thumbName, String imgName) {
@@ -119,6 +129,32 @@ class ImageService {
     await _tryDelete(thumbFile(thumbName));
   }
 
+  /// 保存头像：居中裁成方形并压缩到 512px，返回头像文件名
+  Future<String> saveAvatar(File source) async {
+    await _ensureDirs();
+    final name = 'avatar_${DateTime.now().microsecondsSinceEpoch}.jpg';
+    final file = avatarFile(name);
+    final bytes = await source.readAsBytes();
+    Uint8List? avatarBytes;
+    try {
+      avatarBytes = await Isolate.run(() => _makeAvatar(bytes));
+    } on Object {
+      avatarBytes = null;
+    }
+    if (avatarBytes != null) {
+      await file.writeAsBytes(avatarBytes, flush: true);
+    } else {
+      await source.copy(file.path);
+    }
+    return name;
+  }
+
+  /// 更换头像后清理旧文件
+  Future<void> deleteAvatar(String name) async {
+    if (name.isEmpty) return;
+    await _tryDelete(avatarFile(name));
+  }
+
   /// 当前缓存占用字节数（缩略图 + 临时截图）
   Future<int> cacheSize() => _cacheSize();
 
@@ -187,6 +223,24 @@ class ImageService {
         ? img.copyResize(decoded, width: _thumbSize)
         : img.copyResize(decoded, height: _thumbSize);
     return Uint8List.fromList(img.encodeJpg(resized, quality: 82));
+  }
+
+  /// 头像：居中裁成方形后缩放到 512px，避免原图过大拖慢列表
+  static Uint8List? _makeAvatar(Uint8List bytes) {
+    final decoded = img.decodeImage(bytes);
+    if (decoded == null) return null;
+    final side = decoded.width < decoded.height
+        ? decoded.width
+        : decoded.height;
+    final cropped = img.copyCrop(
+      decoded,
+      x: (decoded.width - side) ~/ 2,
+      y: (decoded.height - side) ~/ 2,
+      width: side,
+      height: side,
+    );
+    final resized = img.copyResize(cropped, width: 512);
+    return Uint8List.fromList(img.encodeJpg(resized, quality: 88));
   }
 }
 

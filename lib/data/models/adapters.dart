@@ -120,6 +120,9 @@ class UserPrefAdapter extends TypeAdapter<UserPref> {
     final height = reader.readInt();
     final weight = reader.readInt();
     final language = reader.readString();
+    // 昵称与头像为后加字段：旧数据没有这两个字符串，读取前先看剩余字节
+    final nickname = reader.availableBytes >= 4 ? reader.readString() : '';
+    final avatarName = reader.availableBytes >= 4 ? reader.readString() : '';
 
     return UserPref(
       selectedStyles: styles,
@@ -128,6 +131,8 @@ class UserPrefAdapter extends TypeAdapter<UserPref> {
       height: height,
       weight: weight,
       language: language,
+      nickname: nickname,
+      avatarName: avatarName,
     );
   }
 
@@ -139,6 +144,8 @@ class UserPrefAdapter extends TypeAdapter<UserPref> {
     writer.writeInt(obj.height);
     writer.writeInt(obj.weight);
     writer.writeString(obj.language);
+    writer.writeString(obj.nickname);
+    writer.writeString(obj.avatarName);
   }
 
 }

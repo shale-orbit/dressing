@@ -28,8 +28,7 @@ class AppLocalizationsTh extends AppLocalizations {
   String get homeGreeting => 'วันนี้ใส่ชุดอะไรดี?';
 
   @override
-  String get homeSubtitle =>
-      'เลือกเสื้อผ้าจากตู้เสื้อผ้า แล้วดูว่าจะแมตช์ได้อย่างไร';
+  String get homeSubtitle => 'บันทึกเสื้อผ้า แล้วเจอลุคของวันนี้';
 
   @override
   String get quickWardrobe => 'ตู้เสื้อผ้าของฉัน';
@@ -38,13 +37,22 @@ class AppLocalizationsTh extends AppLocalizations {
   String get quickRecommend => 'แนะนำการแต่งตัว';
 
   @override
-  String get quickFavorites => 'ชุดที่บันทึกไว้';
+  String get quickFavorites => 'รายการโปรดของฉัน';
 
   @override
   String get wardrobeOverview => 'ภาพรวมตู้เสื้อผ้า';
 
   @override
   String get viewAll => 'ดูทั้งหมด';
+
+  @override
+  String get manageClothes => 'จัดการเสื้อผ้า';
+
+  @override
+  String get chooseStyle => 'เลือกสไตล์';
+
+  @override
+  String get viewFavorites => 'ดูรายการโปรด';
 
   @override
   String get save => 'บันทึก';
@@ -333,7 +341,28 @@ class AppLocalizationsTh extends AppLocalizations {
   String get filterCategory => 'กรองตามหมวดหมู่';
 
   @override
+  String get filterStyle => 'สไตล์';
+
+  @override
   String get profileName => 'ผู้ใช้เดรสซิ่ง';
+
+  @override
+  String get editNickname => 'แก้ไขชื่อเล่น';
+
+  @override
+  String get nicknameLabel => 'ชื่อเล่น';
+
+  @override
+  String get nicknameHint => 'กรอกชื่อเล่น';
+
+  @override
+  String get nicknameUpdated => 'อัปเดตชื่อเล่นแล้ว';
+
+  @override
+  String get changeAvatar => 'เปลี่ยนรูปโปรไฟล์';
+
+  @override
+  String get avatarUpdated => 'อัปเดตรูปโปรไฟล์แล้ว';
 
   @override
   String get statClothes => 'เสื้อผ้า';
