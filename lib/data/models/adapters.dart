@@ -20,7 +20,7 @@ class ClothesAdapter extends TypeAdapter<Clothes> {
     final name = reader.readString();
     final type = ClothesType.fromKey(reader.readString());
     final color = ColorFamily.fromKey(reader.readString());
-    final tags = reader.readList().cast<String>();
+    final tags = reader.readStringList();
     final season = SeasonType.fromKey(reader.readString());
     final imgPath = reader.readString();
     final thumbPath = reader.readString();
@@ -67,8 +67,8 @@ class CollectMatchAdapter extends TypeAdapter<CollectMatch> {
   CollectMatch read(BinaryReader reader) {
     final id = reader.readInt();
     final title = reader.readString();
-    final itemIds = reader.readList().cast<int>();
-    final snapshot = reader.readList().cast<String>();
+    final itemIds = reader.readIntList();
+    final snapshot = reader.readStringList();
     final style = StyleType.fromKey(reader.readString());
     final desc = reader.readString();
     final matchImg = reader.readString();
@@ -111,8 +111,7 @@ class UserPrefAdapter extends TypeAdapter<UserPref> {
 
   @override
   UserPref read(BinaryReader reader) {
-    final styles = reader.readList()
-        .cast<String>()
+    final styles = reader.readStringList()
         .map(StyleType.fromKey)
         .toList();
     final darkMode = reader.readBool();
