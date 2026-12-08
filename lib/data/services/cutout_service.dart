@@ -17,7 +17,7 @@ class CutoutService {
 
   Future<File?> cutoutFor(Clothes clothes) async {
     // 版本前缀：算法改动后旧缓存自动失效，避免继续用坏掉的抠图结果
-    final name = 'cut_v2_${clothes.imgPath}.png';
+    final name = 'cut_v3_${clothes.imgPath}.png';
     final cached = images.cutoutFile(name);
     if (cached.existsSync() && cached.lengthSync() > 0) return cached;
 
@@ -166,9 +166,20 @@ class CutoutService {
         }
       }
     } else {
-      // 内缩 2 像素，彻底去掉与原背景同色的描边
+      // 只保留最大的一块主体，去掉背景里残留的碎点；再补内部的针孔，
+      // 最后内缩 2px 去掉与原背景同色的描边，轻微膨胀回来避免细节被吃
+      final mask = Uint8List(total);
+      for (var index = 0; index < total; index++) {
+        mask[index] = background[index] == 1 ? 0 : 1;
+      }
+      _keepLargestComponent(mask, w, h);
+      _fillHoles(mask, w, h);
+      for (var index = 0; index < total; index++) {
+        alpha[index] = mask[index] == 1 ? 255 : 0;
+      }
       _erode(alpha, w, h);
       _erode(alpha, w, h);
+      _dilate(alpha, w, h);
     }
 
     // 3. 羽化：对 alpha 做两次窄半径盒式模糊，边缘柔和但不拖出灰雾
@@ -200,10 +211,10 @@ class CutoutService {
         var sumG = 0;
         var sumB = 0;
         var count = 0;
-        for (var dy = -2; dy <= 2; dy++) {
+        for (var dy = -3; dy <= 3; dy++) {
           final ny = y + dy;
           if (ny < 0 || ny >= h) continue;
-          for (var dx = -2; dx <= 2; dx++) {
+          for (var dx = -3; dx <= 3; dx++) {
             final nx = x + dx;
             if (nx < 0 || nx >= w) continue;
             final neighbour = ny * w + nx;
@@ -281,6 +292,114 @@ class CutoutService {
             source[index + w] == 0;
         if (exposed) alpha[index] = 90;
       }
+    }
+  }
+
+  /// 轻微膨胀：把内缩造成的缺口补回来，避免细窄部位被啃断
+  static void _dilate(Float32List alpha, int w, int h) {
+    final source = Float32List.fromList(alpha);
+    for (var y = 1; y < h - 1; y++) {
+      for (var x = 1; x < w - 1; x++) {
+        final index = y * w + x;
+        if (source[index] > 0) continue;
+        final touching = source[index - 1] > 0 ||
+            source[index + 1] > 0 ||
+            source[index - w] > 0 ||
+            source[index + w] > 0;
+        if (touching) alpha[index] = 90;
+      }
+    }
+  }
+
+  /// 只保留面积最大的前景连通块，去掉背景里残留的小碎点（边缘发花的主因之一）
+  static void _keepLargestComponent(Uint8List mask, int w, int h) {
+    final labels = Int32List(w * h);
+    final queue = <int>[];
+    var label = 0;
+    var bestLabel = 0;
+    var bestSize = 0;
+
+    for (var start = 0; start < mask.length; start++) {
+      if (mask[start] == 0 || labels[start] != 0) continue;
+      label++;
+      queue
+        ..clear()
+        ..add(start);
+      labels[start] = label;
+      var head = 0;
+      var size = 0;
+      while (head < queue.length) {
+        final index = queue[head++];
+        size++;
+        final x = index % w;
+        final y = index ~/ w;
+        void visit(int nx, int ny) {
+          if (nx < 0 || ny < 0 || nx >= w || ny >= h) return;
+          final next = ny * w + nx;
+          if (mask[next] == 0 || labels[next] != 0) return;
+          labels[next] = label;
+          queue.add(next);
+        }
+
+        visit(x + 1, y);
+        visit(x - 1, y);
+        visit(x, y + 1);
+        visit(x, y - 1);
+      }
+      if (size > bestSize) {
+        bestSize = size;
+        bestLabel = label;
+      }
+    }
+
+    if (bestLabel == 0) return;
+    for (var index = 0; index < mask.length; index++) {
+      if (mask[index] == 1 && labels[index] != bestLabel) mask[index] = 0;
+    }
+  }
+
+  /// 补掉前景内部被误删的针孔，避免衣服上出现透明小洞
+  static void _fillHoles(Uint8List mask, int w, int h) {
+    final reached = Uint8List(w * h);
+    final queue = <int>[];
+
+    void seed(int x, int y) {
+      final index = y * w + x;
+      if (mask[index] == 1 || reached[index] == 1) return;
+      reached[index] = 1;
+      queue.add(index);
+    }
+
+    for (var x = 0; x < w; x++) {
+      seed(x, 0);
+      seed(x, h - 1);
+    }
+    for (var y = 1; y < h - 1; y++) {
+      seed(0, y);
+      seed(w - 1, y);
+    }
+
+    var head = 0;
+    while (head < queue.length) {
+      final index = queue[head++];
+      final x = index % w;
+      final y = index ~/ w;
+      void visit(int nx, int ny) {
+        if (nx < 0 || ny < 0 || nx >= w || ny >= h) return;
+        final next = ny * w + nx;
+        if (mask[next] == 1 || reached[next] == 1) return;
+        reached[next] = 1;
+        queue.add(next);
+      }
+
+      visit(x + 1, y);
+      visit(x - 1, y);
+      visit(x, y + 1);
+      visit(x, y - 1);
+    }
+
+    for (var index = 0; index < mask.length; index++) {
+      if (mask[index] == 0 && reached[index] == 0) mask[index] = 1;
     }
   }
 
