@@ -209,6 +209,8 @@
   "brightnessLabel": "亮度",
   "resetAdjust": "重置",
   "cutoutProcessing": "正在去除服装背景…",
+  "autoAligned": "已识别姿态并自动对齐",
+  "fineTune": "微调",
   "wardrobeEmptyTitle": "衣橱还是空的",
   "wardrobeEmptyDesc": "先添加几件常穿的衣物，推荐才有素材",
   "addFirstClothes": "添加第一件衣物",

@@ -153,6 +153,8 @@
   "brightnessLabel": "ความสว่าง",
   "resetAdjust": "รีเซ็ต",
   "cutoutProcessing": "กำลังตัดพื้นหลังเสื้อผ้า…",
+  "autoAligned": "ตรวจจับท่าทางและจัดแนวอัตโนมัติแล้ว",
+  "fineTune": "ปรับละเอียด",
   "wardrobeEmptyTitle": "ตู้เสื้อผ้ายังว่างอยู่",
   "wardrobeEmptyDesc": "เพิ่มเสื้อผ้าที่ใส่บ่อยก่อน เพื่อให้ระบบมีข้อมูลแนะนำ",
   "addFirstClothes": "เพิ่มเสื้อผ้าชิ้นแรก",

@@ -15,6 +15,7 @@ import '../../core/theme/app_colors.dart';
 import '../../data/models/clothes.dart';
 import '../../data/models/enums.dart';
 import '../../data/services/cutout_service.dart';
+import '../../data/services/pose_service.dart';
 import '../../l10n/app_localizations.dart';
 import 'tryon_composer.dart';
 
@@ -68,6 +69,11 @@ class _CameraPreviewPageState extends State<CameraPreviewPage>
 
   Offset? _shoulder;
   Offset? _crotch;
+  Offset? _ankle;
+  double _shoulderWidth = 0;
+  double _hipWidth = 0;
+  bool _autoAligned = false;
+  bool _showHandles = false;
   Size _stageSize = Size.zero;
 
   bool _permissionAsked = false;
@@ -219,7 +225,7 @@ class _CameraPreviewPageState extends State<CameraPreviewPage>
     }
   }
 
-  /// 进入合成阶段：解码人像、抠出两件服装、初始化两个锚点
+  /// 进入合成阶段：解码人像、抠出两件服装，并用 ML Kit 自动对齐肩线与裆点
   Future<void> _enterCompose(String path) async {
     final l10n = AppLocalizations.of(context);
     try {
@@ -233,19 +239,52 @@ class _CameraPreviewPageState extends State<CameraPreviewPage>
         _loadingGarments = true;
         _shoulder = Offset(_stageSize.width * .5, _stageSize.height * .30);
         _crotch = Offset(_stageSize.width * .5, _stageSize.height * .56);
+        _ankle = null;
+        _shoulderWidth = 0;
+        _hipWidth = 0;
+        _autoAligned = false;
+        _showHandles = false;
       });
       await _disposeController();
-      await _loadGarments();
+      await Future.wait([_loadGarments(), _autoAlign(path)]);
       if (!mounted) return;
       setState(() {
         _loadingGarments = false;
         _busy = false;
       });
+      if (_autoAligned) {
+        _showToast(l10n.autoAligned);
+      } else {
+        setState(() => _showHandles = true);
+        _showToast(l10n.alignHint);
+      }
     } on Object {
       if (!mounted) return;
       setState(() => _busy = false);
       _showToast(l10n.cameraInitFailed);
     }
+  }
+
+  /// 用姿态识别结果自动摆放锚点；识别不到就退回手动校准
+  Future<void> _autoAlign(String path) async {
+    final photo = _photo;
+    if (photo == null || _stageSize == Size.zero) return;
+    final imageSize = Size(photo.width.toDouble(), photo.height.toDouble());
+    final anchors = await PoseService.instance.detectAnchors(
+      path: path,
+      imageSize: imageSize,
+      displayRect: containRect(imageSize, _stageSize),
+    );
+    if (!mounted || anchors == null) return;
+    setState(() {
+      _shoulder = anchors.shoulder;
+      _crotch = anchors.crotch;
+      _ankle = anchors.ankle;
+      _shoulderWidth = anchors.shoulderWidth;
+      _hipWidth = anchors.hipWidth;
+      _autoAligned = true;
+      _showHandles = false;
+    });
   }
 
   Future<void> _loadGarments() async {
@@ -283,6 +322,11 @@ class _CameraPreviewPageState extends State<CameraPreviewPage>
       _photo = null;
       _shoulder = null;
       _crotch = null;
+      _ankle = null;
+      _shoulderWidth = 0;
+      _hipWidth = 0;
+      _autoAligned = false;
+      _showHandles = false;
       _brightness = 1;
       _garmentOpacity = 1;
       _showTop = true;
@@ -298,6 +342,11 @@ class _CameraPreviewPageState extends State<CameraPreviewPage>
       _garmentOpacity = 1;
       _shoulder = Offset(_stageSize.width * .5, _stageSize.height * .30);
       _crotch = Offset(_stageSize.width * .5, _stageSize.height * .56);
+      _ankle = null;
+      _shoulderWidth = 0;
+      _hipWidth = 0;
+      _autoAligned = false;
+      _showHandles = true;
     });
   }
 
@@ -372,6 +421,10 @@ class _CameraPreviewPageState extends State<CameraPreviewPage>
                             layout: TryOnLayout(
                               shoulder: _shoulder!,
                               crotch: _crotch!,
+                              shoulderWidth:
+                                  _shoulderWidth > 0 ? _shoulderWidth : null,
+                              hipWidth: _hipWidth > 0 ? _hipWidth : null,
+                              ankle: _ankle,
                             ),
                             brightness: _brightness,
                             garmentOpacity: _garmentOpacity,
@@ -383,7 +436,7 @@ class _CameraPreviewPageState extends State<CameraPreviewPage>
                       : _cameraLayer(),
                 ),
               ),
-              if (composing) ..._handles(),
+              if (composing && _showHandles) ..._handles(),
               if (!composing) _guideOverlay(),
               _topBar(l10n, composing),
               if (_upper != null || _bottom != null) _garmentRail(composing),
@@ -576,6 +629,14 @@ class _CameraPreviewPageState extends State<CameraPreviewPage>
                 ),
               ),
               const SizedBox(width: 12),
+              if (!composing) ...[
+                _GlassButton(
+                  icon: Icons.photo_library_rounded,
+                  tooltip: l10n.fromGallery,
+                  onTap: _pickFromGallery,
+                ),
+                const SizedBox(width: 10),
+              ],
               _GlassButton(
                 icon: _muted
                     ? Icons.volume_off_rounded
@@ -803,13 +864,17 @@ class _CameraPreviewPageState extends State<CameraPreviewPage>
           mainAxisSize: MainAxisSize.min,
           children: [
             if (composing) ...[
-              _infoChip(l10n.alignHint),
+              _infoChip(
+                _autoAligned && !_showHandles
+                    ? l10n.autoAligned
+                    : l10n.alignHint,
+              ),
               const SizedBox(height: 10),
             ],
             Row(
               children: [
                 SizedBox(
-                  width: 96,
+                  width: 134,
                   child: Row(
                     children: [
                       _GlassButton(
@@ -824,6 +889,15 @@ class _CameraPreviewPageState extends State<CameraPreviewPage>
                         tooltip: l10n.resetAdjust,
                         onTap: _reset,
                       ),
+                      const SizedBox(width: 10),
+                      _GlassButton(
+                        icon: Icons.tune_rounded,
+                        tooltip: l10n.fineTune,
+                        active: _showHandles,
+                        enabled: composing,
+                        onTap: () =>
+                            setState(() => _showHandles = !_showHandles),
+                      ),
                     ],
                   ),
                 ),
@@ -833,7 +907,7 @@ class _CameraPreviewPageState extends State<CameraPreviewPage>
                   ),
                 ),
                 SizedBox(
-                  width: 96,
+                  width: 134,
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.end,
                     children: [

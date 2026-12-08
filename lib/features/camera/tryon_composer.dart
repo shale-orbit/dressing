@@ -43,28 +43,62 @@ class GarmentQuad {
       );
 }
 
+/// 把 [source] 按 BoxFit.contain 放进 [target] 后得到的绘制区域
+Rect containRect(Size source, Size target) {
+  if (source.width <= 0 || source.height <= 0) return Offset.zero & target;
+  final scale = (target.width / source.width)
+      .clamp(0.0, target.height / source.height);
+  final width = source.width * scale;
+  final height = source.height * scale;
+  return Rect.fromLTWH(
+    (target.width - width) / 2,
+    (target.height - height) / 2,
+    width,
+    height,
+  );
+}
+
 /// 由「肩线中点」和「裆点」两个锚点推导服装版型。
 ///
-/// 这是手动两点校准的核心：躯干长度决定整体缩放，肩宽按人体比例换算，
-/// 上衣下摆压到裤腰下方形成遮挡层次。
+/// 躯干长度决定整体缩放；若提供了肩宽/髋宽（ML Kit 识别结果），
+/// 直接用真实比例定宽度，否则按人体比例估算。
 class TryOnLayout {
-  const TryOnLayout({required this.shoulder, required this.crotch});
+  const TryOnLayout({
+    required this.shoulder,
+    required this.crotch,
+    this.shoulderWidth,
+    this.hipWidth,
+    this.ankle,
+  });
 
   final Offset shoulder;
   final Offset crotch;
+  final double? shoulderWidth;
+  final double? hipWidth;
+  final Offset? ankle;
 
   double get torso => (crotch - shoulder).distance;
 
   double get _centerX => shoulder.dx;
 
-  double get _halfShoulder => torso * .36;
+  double get _halfShoulder {
+    final width = shoulderWidth;
+    if (width != null && width > 0) return width / 2;
+    return torso * .36;
+  }
+
+  double get _halfHip {
+    final width = hipWidth;
+    if (width != null && width > 0) return width / 2;
+    return torso * .30;
+  }
 
   /// 上衣：领口略高于肩点，下摆盖过裤腰
   GarmentQuad get top {
     final topY = shoulder.dy - torso * .11;
     final bottomY = crotch.dy + torso * .05;
     final topHalf = _halfShoulder * 1.12;
-    final bottomHalf = _halfShoulder * .97;
+    final bottomHalf = _halfHip * 1.06;
     return GarmentQuad(
       topLeft: Offset(_centerX - topHalf, topY),
       topRight: Offset(_centerX + topHalf, topY),
@@ -76,9 +110,9 @@ class TryOnLayout {
   /// 下装：腰头藏在衣摆之下，裤脚延伸到脚踝
   GarmentQuad get bottom {
     final topY = crotch.dy - torso * .14;
-    final bottomY = crotch.dy + torso * 1.06;
-    final topHalf = _halfShoulder * .84;
-    final bottomHalf = _halfShoulder * .76;
+    final bottomY = ankle?.dy ?? crotch.dy + torso * 1.06;
+    final topHalf = _halfHip * 1.04;
+    final bottomHalf = _halfHip * .88;
     return GarmentQuad(
       topLeft: Offset(_centerX - topHalf, topY),
       topRight: Offset(_centerX + topHalf, topY),
@@ -151,7 +185,10 @@ class TryOnPainter extends CustomPainter {
 
   void _paintPhoto(Canvas canvas, Size size) {
     canvas.drawRect(Offset.zero & size, Paint()..color = const Color(0xFF101012));
-    final fitted = _contain(Size(photo.width.toDouble(), photo.height.toDouble()), size);
+    final fitted = containRect(
+      Size(photo.width.toDouble(), photo.height.toDouble()),
+      size,
+    );
     canvas.drawImageRect(
       photo,
       Rect.fromLTWH(0, 0, photo.width.toDouble(), photo.height.toDouble()),
@@ -310,19 +347,6 @@ class TryOnPainter extends CustomPainter {
         0, 0, factor, 0, 0,
         0, 0, 0, 1, 0,
       ];
-
-  static Rect _contain(Size source, Size target) {
-    final scale = (target.width / source.width)
-        .clamp(0.0, target.height / source.height);
-    final width = source.width * scale;
-    final height = source.height * scale;
-    return Rect.fromLTWH(
-      (target.width - width) / 2,
-      (target.height - height) / 2,
-      width,
-      height,
-    );
-  }
 
   @override
   bool shouldRepaint(TryOnPainter oldDelegate) =>

@@ -446,6 +446,12 @@ class AppLocalizationsZh extends AppLocalizations {
   String get cutoutProcessing => '正在去除服装背景…';
 
   @override
+  String get autoAligned => '已识别姿态并自动对齐';
+
+  @override
+  String get fineTune => '微调';
+
+  @override
   String get wardrobeEmptyTitle => '衣橱还是空的';
 
   @override

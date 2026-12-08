@@ -932,6 +932,18 @@ abstract class AppLocalizations {
   /// **'正在去除服装背景…'**
   String get cutoutProcessing;
 
+  /// No description provided for @autoAligned.
+  ///
+  /// In zh, this message translates to:
+  /// **'已识别姿态并自动对齐'**
+  String get autoAligned;
+
+  /// No description provided for @fineTune.
+  ///
+  /// In zh, this message translates to:
+  /// **'微调'**
+  String get fineTune;
+
   /// No description provided for @wardrobeEmptyTitle.
   ///
   /// In zh, this message translates to:

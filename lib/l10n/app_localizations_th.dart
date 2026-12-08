@@ -451,6 +451,12 @@ class AppLocalizationsTh extends AppLocalizations {
   String get cutoutProcessing => 'กำลังตัดพื้นหลังเสื้อผ้า…';
 
   @override
+  String get autoAligned => 'ตรวจจับท่าทางและจัดแนวอัตโนมัติแล้ว';
+
+  @override
+  String get fineTune => 'ปรับละเอียด';
+
+  @override
   String get wardrobeEmptyTitle => 'ตู้เสื้อผ้ายังว่างอยู่';
 
   @override
