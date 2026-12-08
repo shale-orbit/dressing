@@ -195,6 +195,20 @@
   "usageGuide": "使用说明",
   "guideContent": "1. 在「衣橱」里为每件衣物拍一张平铺图，选择品类、色系和风格标签。\n2. 点开任意衣物进入「穿搭推荐」，选择风格或保留「全部风格」，系统会给出 3–5 套搭配。\n3. 点击单品胶囊可锁定该单品，再点「换一批」换组合；点「收藏」保存喜欢的搭配。\n4. 点「预览效果」打开相机，把贴图拖到身上，支持双指缩放与透明度调节，按快门保存截图。\n5. 在「我的」设置常穿风格、身高体重与语言，推荐结果和参考人形会同步变化。",
   "close": "关闭",
+  "pieceCount": "{count} 件搭配",
+  "@pieceCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "shuffleOutfit": "换一套",
+  "alignHint": "拖动「肩」「裆」两点，让服装贴合身体",
+  "retakePhoto": "重拍",
+  "brightnessLabel": "亮度",
+  "resetAdjust": "重置",
+  "cutoutProcessing": "正在去除服装背景…",
   "wardrobeEmptyTitle": "衣橱还是空的",
   "wardrobeEmptyDesc": "先添加几件常穿的衣物，推荐才有素材",
   "addFirstClothes": "添加第一件衣物",

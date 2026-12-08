@@ -428,6 +428,29 @@ class AppLocalizationsTh extends AppLocalizations {
   String get close => 'ปิด';
 
   @override
+  String pieceCount(int count) {
+    return '$count ชิ้น';
+  }
+
+  @override
+  String get shuffleOutfit => 'สลับชุด';
+
+  @override
+  String get alignHint => 'ลากจุด «ไหล่» และ «เป้า» ให้เสื้อผ้าพอดีกับร่างกาย';
+
+  @override
+  String get retakePhoto => 'ถ่ายใหม่';
+
+  @override
+  String get brightnessLabel => 'ความสว่าง';
+
+  @override
+  String get resetAdjust => 'รีเซ็ต';
+
+  @override
+  String get cutoutProcessing => 'กำลังตัดพื้นหลังเสื้อผ้า…';
+
+  @override
   String get wardrobeEmptyTitle => 'ตู้เสื้อผ้ายังว่างอยู่';
 
   @override

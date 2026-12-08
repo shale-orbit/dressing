@@ -423,6 +423,29 @@ class AppLocalizationsZh extends AppLocalizations {
   String get close => '关闭';
 
   @override
+  String pieceCount(int count) {
+    return '$count 件搭配';
+  }
+
+  @override
+  String get shuffleOutfit => '换一套';
+
+  @override
+  String get alignHint => '拖动「肩」「裆」两点，让服装贴合身体';
+
+  @override
+  String get retakePhoto => '重拍';
+
+  @override
+  String get brightnessLabel => '亮度';
+
+  @override
+  String get resetAdjust => '重置';
+
+  @override
+  String get cutoutProcessing => '正在去除服装背景…';
+
+  @override
   String get wardrobeEmptyTitle => '衣橱还是空的';
 
   @override

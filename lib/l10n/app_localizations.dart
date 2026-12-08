@@ -890,6 +890,48 @@ abstract class AppLocalizations {
   /// **'关闭'**
   String get close;
 
+  /// No description provided for @pieceCount.
+  ///
+  /// In zh, this message translates to:
+  /// **'{count} 件搭配'**
+  String pieceCount(int count);
+
+  /// No description provided for @shuffleOutfit.
+  ///
+  /// In zh, this message translates to:
+  /// **'换一套'**
+  String get shuffleOutfit;
+
+  /// No description provided for @alignHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'拖动「肩」「裆」两点，让服装贴合身体'**
+  String get alignHint;
+
+  /// No description provided for @retakePhoto.
+  ///
+  /// In zh, this message translates to:
+  /// **'重拍'**
+  String get retakePhoto;
+
+  /// No description provided for @brightnessLabel.
+  ///
+  /// In zh, this message translates to:
+  /// **'亮度'**
+  String get brightnessLabel;
+
+  /// No description provided for @resetAdjust.
+  ///
+  /// In zh, this message translates to:
+  /// **'重置'**
+  String get resetAdjust;
+
+  /// No description provided for @cutoutProcessing.
+  ///
+  /// In zh, this message translates to:
+  /// **'正在去除服装背景…'**
+  String get cutoutProcessing;
+
   /// No description provided for @wardrobeEmptyTitle.
   ///
   /// In zh, this message translates to:
