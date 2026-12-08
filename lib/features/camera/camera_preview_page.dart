@@ -455,6 +455,12 @@ class _CameraPreviewPageState extends State<CameraPreviewPage>
                                   _shoulderWidth > 0 ? _shoulderWidth : null,
                               hipWidth: _hipWidth > 0 ? _hipWidth : null,
                               ankle: _ankle,
+                              topAspect: _topImage == null
+                                  ? null
+                                  : _topImage!.height / _topImage!.width,
+                              bottomAspect: _bottomImage == null
+                                  ? null
+                                  : _bottomImage!.height / _bottomImage!.width,
                             ),
                             brightness: _brightness,
                             garmentOpacity: _garmentOpacity,

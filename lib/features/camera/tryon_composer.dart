@@ -31,21 +31,6 @@ class GarmentQuad {
     ..lineTo(bottomLeft.dx, bottomLeft.dy)
     ..close();
 
-  /// 以四边形中心为基准整体缩放，用于调整服装尺寸
-  GarmentQuad scaled(double factor) {
-    final center = Offset(
-      (topLeft.dx + topRight.dx + bottomRight.dx + bottomLeft.dx) / 4,
-      (topLeft.dy + topRight.dy + bottomRight.dy + bottomLeft.dy) / 4,
-    );
-    Offset expand(Offset point) => center + (point - center) * factor;
-    return GarmentQuad(
-      topLeft: expand(topLeft),
-      topRight: expand(topRight),
-      bottomRight: expand(bottomRight),
-      bottomLeft: expand(bottomLeft),
-    );
-  }
-
   Rect get bounds => Rect.fromLTRB(
         [topLeft.dx, topRight.dx, bottomRight.dx, bottomLeft.dx]
             .reduce((a, b) => a < b ? a : b),
@@ -73,14 +58,13 @@ Rect containRect(Size source, Size target) {
   );
 }
 
-/// 服装整体尺寸系数：按关键点推算的比例往往略小于真实衣物轮廓，
-/// 统一在这里放大，调大调小只改这一个数
-const double kGarmentScale = 1.25;
-
 /// 由「肩线中点」和「裆点」两个锚点推导服装版型。
 ///
 /// 躯干长度决定整体缩放；若提供了肩宽/髋宽（ML Kit 识别结果），
 /// 直接用真实比例定宽度，否则按人体比例估算。
+///
+/// 服装的另一个维度（上衣的高度、下装的宽度）由服装图自身的宽高比推出，
+/// 避免把长款衣物硬拉到「肩宽 × 躯干长」的框里而变成一条布。
 class TryOnLayout {
   const TryOnLayout({
     required this.shoulder,
@@ -88,6 +72,8 @@ class TryOnLayout {
     this.shoulderWidth,
     this.hipWidth,
     this.ankle,
+    this.topAspect,
+    this.bottomAspect,
   });
 
   final Offset shoulder;
@@ -95,6 +81,12 @@ class TryOnLayout {
   final double? shoulderWidth;
   final double? hipWidth;
   final Offset? ankle;
+
+  /// 上衣图的高宽比（高 / 宽）
+  final double? topAspect;
+
+  /// 下装图的高宽比（高 / 宽）
+  final double? bottomAspect;
 
   double get torso => (crotch - shoulder).distance;
 
@@ -112,32 +104,39 @@ class TryOnLayout {
     return torso * .30;
   }
 
-  /// 上衣：领口略高于肩点，下摆盖过裤腰
+  /// 上衣：领口贴肩线，长度按服装图比例自然下垂（长款就垂到大腿）
   GarmentQuad get top {
-    final topY = shoulder.dy - torso * .11;
-    final bottomY = crotch.dy + torso * .05;
-    final topHalf = _halfShoulder * 1.20;
-    final bottomHalf = _halfHip * 1.10;
+    final width = _halfShoulder * 2 * 1.50;
+    final height = width * (topAspect ?? 1.35);
+    final topY = shoulder.dy - torso * .08;
+    final limit = (ankle?.dy ?? shoulder.dy + torso * 3) - topY;
+    final actual = height > limit ? limit : height;
+    final half = width / 2;
     return GarmentQuad(
-      topLeft: Offset(_centerX - topHalf, topY),
-      topRight: Offset(_centerX + topHalf, topY),
-      bottomRight: Offset(_centerX + bottomHalf, bottomY),
-      bottomLeft: Offset(_centerX - bottomHalf, bottomY),
-    ).scaled(kGarmentScale);
+      topLeft: Offset(_centerX - half, topY),
+      topRight: Offset(_centerX + half, topY),
+      bottomRight: Offset(_centerX + half * .94, topY + actual),
+      bottomLeft: Offset(_centerX - half * .94, topY + actual),
+    );
   }
 
-  /// 下装：腰头藏在衣摆之下，裤脚延伸到脚踝
+  /// 下装：腰头藏在衣摆之下，裤脚到脚踝，宽度按服装图比例推出
   GarmentQuad get bottom {
-    final topY = crotch.dy - torso * .14;
-    final bottomY = ankle?.dy ?? crotch.dy + torso * 1.06;
-    final topHalf = _halfHip * 1.16;
-    final bottomHalf = _halfHip * 1.00;
+    final topY = crotch.dy - torso * .12;
+    final bottomY = ankle?.dy ?? crotch.dy + torso * 1.02;
+    final height = bottomY - topY < torso * .6 ? torso * .6 : bottomY - topY;
+    final aspect = bottomAspect ?? 2.2;
+    var half = height / aspect / 2;
+    final minHalf = _halfHip * 1.05;
+    final maxHalf = _halfHip * 1.95;
+    if (half < minHalf) half = minHalf;
+    if (half > maxHalf) half = maxHalf;
     return GarmentQuad(
-      topLeft: Offset(_centerX - topHalf, topY),
-      topRight: Offset(_centerX + topHalf, topY),
-      bottomRight: Offset(_centerX + bottomHalf, bottomY),
-      bottomLeft: Offset(_centerX - bottomHalf, bottomY),
-    ).scaled(kGarmentScale);
+      topLeft: Offset(_centerX - half, topY),
+      topRight: Offset(_centerX + half, topY),
+      bottomRight: Offset(_centerX + half * .92, bottomY),
+      bottomLeft: Offset(_centerX - half * .92, bottomY),
+    );
   }
 }
 
