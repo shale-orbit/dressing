@@ -17,7 +17,7 @@ class CutoutService {
 
   Future<File?> cutoutFor(Clothes clothes) async {
     // 版本前缀：算法改动后旧缓存自动失效，避免继续用坏掉的抠图结果
-    final name = 'cut_v3_${clothes.imgPath}.png';
+    final name = 'cut_v4_${clothes.imgPath}.png';
     final cached = images.cutoutFile(name);
     if (cached.existsSync() && cached.lengthSync() > 0) return cached;
 
@@ -232,11 +232,14 @@ class CutoutService {
       }
     }
 
-    // 5. 写回像素并裁掉透明边
+    // 5. 写回像素，并按「行/列方向的像素密度」收紧边界：
+    //    背景碎边会把 bbox 撑大，导致服装在四边形里显得又窄又短
     var minX = w;
     var minY = h;
     var maxX = -1;
     var maxY = -1;
+    final colCounts = Int32List(w);
+    final rowCounts = Int32List(h);
     for (var y = 0; y < h; y++) {
       for (var x = 0; x < w; x++) {
         final index = y * w + x;
@@ -246,6 +249,8 @@ class CutoutService {
           if (y < minY) minY = y;
           if (x > maxX) maxX = x;
           if (y > maxY) maxY = y;
+          colCounts[x]++;
+          rowCounts[y]++;
         }
         image.setPixelRgba(
           x,
@@ -258,6 +263,30 @@ class CutoutService {
       }
     }
     if (maxX <= minX || maxY <= minY) return null;
+
+    // 用行/列方向的像素密度收掉稀疏的碎边
+    var peakCol = 0;
+    var peakRow = 0;
+    for (var x = 0; x < w; x++) {
+      if (colCounts[x] > peakCol) peakCol = colCounts[x];
+    }
+    for (var y = 0; y < h; y++) {
+      if (rowCounts[y] > peakRow) peakRow = rowCounts[y];
+    }
+    final colLimit = math.max(2, (peakCol * .08).round());
+    final rowLimit = math.max(2, (peakRow * .08).round());
+    while (minX < maxX && colCounts[minX] < colLimit) {
+      minX++;
+    }
+    while (maxX > minX && colCounts[maxX] < colLimit) {
+      maxX--;
+    }
+    while (minY < maxY && rowCounts[minY] < rowLimit) {
+      minY++;
+    }
+    while (maxY > minY && rowCounts[maxY] < rowLimit) {
+      maxY--;
+    }
 
     const padding = 2;
     final left = math.max(0, minX - padding);

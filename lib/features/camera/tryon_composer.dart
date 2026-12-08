@@ -97,8 +97,8 @@ class TryOnLayout {
   GarmentQuad get top {
     final topY = shoulder.dy - torso * .11;
     final bottomY = crotch.dy + torso * .05;
-    final topHalf = _halfShoulder * 1.12;
-    final bottomHalf = _halfHip * 1.06;
+    final topHalf = _halfShoulder * 1.20;
+    final bottomHalf = _halfHip * 1.10;
     return GarmentQuad(
       topLeft: Offset(_centerX - topHalf, topY),
       topRight: Offset(_centerX + topHalf, topY),
@@ -111,8 +111,8 @@ class TryOnLayout {
   GarmentQuad get bottom {
     final topY = crotch.dy - torso * .14;
     final bottomY = ankle?.dy ?? crotch.dy + torso * 1.06;
-    final topHalf = _halfHip * 1.04;
-    final bottomHalf = _halfHip * .88;
+    final topHalf = _halfHip * 1.16;
+    final bottomHalf = _halfHip * 1.00;
     return GarmentQuad(
       topLeft: Offset(_centerX - topHalf, topY),
       topRight: Offset(_centerX + topHalf, topY),
