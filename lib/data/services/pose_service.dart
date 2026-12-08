@@ -80,10 +80,19 @@ class PoseService {
         .any((landmark) => landmark.likelihood < .5)) {
       return null;
     }
+    // 关键点必须落在照片范围内，否则说明坐标系对不上，宁可走手动校准
+    final insideImage = [leftShoulder, rightShoulder, leftHip, rightHip].every(
+      (landmark) =>
+          landmark.x >= 0 &&
+          landmark.y >= 0 &&
+          landmark.x <= imageSize.width &&
+          landmark.y <= imageSize.height,
+    );
+    if (!insideImage) return null;
 
     Offset toCanvas(PoseLandmark landmark) {
-      final u = (landmark.x / imageSize.width).clamp(0.0, 1.0);
-      final v = (landmark.y / imageSize.height).clamp(0.0, 1.0);
+      final u = landmark.x / imageSize.width;
+      final v = landmark.y / imageSize.height;
       return Offset(
         displayRect.left + u * displayRect.width,
         displayRect.top + v * displayRect.height,

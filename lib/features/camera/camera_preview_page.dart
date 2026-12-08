@@ -74,6 +74,7 @@ class _CameraPreviewPageState extends State<CameraPreviewPage>
   double _hipWidth = 0;
   bool _autoAligned = false;
   bool _showHandles = false;
+  Size _sourceImageSize = Size.zero;
   Size _stageSize = Size.zero;
 
   bool _permissionAsked = false;
@@ -231,9 +232,11 @@ class _CameraPreviewPageState extends State<CameraPreviewPage>
     try {
       final bytes = await File(path).readAsBytes();
       final photo = await _decode(bytes);
+      final sourceSize = await _readSourceSize(bytes, photo);
       if (!mounted) return;
       setState(() {
         _photo = photo;
+        _sourceImageSize = sourceSize;
         _stage = _Stage.compose;
         _busy = true;
         _loadingGarments = true;
@@ -265,11 +268,37 @@ class _CameraPreviewPageState extends State<CameraPreviewPage>
     }
   }
 
+  /// 读取照片的原始像素尺寸，供姿态识别归一化使用。
+  /// 编码尺寸可能是未旋转的，与已按 EXIF 旋转的显示尺寸对不上时交换宽高。
+  Future<Size> _readSourceSize(Uint8List bytes, ui.Image displayed) async {
+    try {
+      final buffer = await ui.ImmutableBuffer.fromUint8List(bytes);
+      final descriptor = await ui.ImageDescriptor.encoded(buffer);
+      var width = descriptor.width.toDouble();
+      var height = descriptor.height.toDouble();
+      descriptor.dispose();
+      buffer.dispose();
+      final target = displayed.width / displayed.height;
+      if ((width / height - target).abs() > (height / width - target).abs()) {
+        final swap = width;
+        width = height;
+        height = swap;
+      }
+      return Size(width, height);
+    } on Object {
+      return Size(displayed.width.toDouble(), displayed.height.toDouble());
+    }
+  }
+
   /// 用姿态识别结果自动摆放锚点；识别不到就退回手动校准
   Future<void> _autoAlign(String path) async {
     final photo = _photo;
     if (photo == null || _stageSize == Size.zero) return;
-    final imageSize = Size(photo.width.toDouble(), photo.height.toDouble());
+    // 关键点坐标是「照片原始像素」空间，而 [photo] 已被缩小用于显示，
+    // 必须按原始尺寸归一化，否则锚点会被整体放大偏移
+    final imageSize = _sourceImageSize == Size.zero
+        ? Size(photo.width.toDouble(), photo.height.toDouble())
+        : _sourceImageSize;
     final anchors = await PoseService.instance.detectAnchors(
       path: path,
       imageSize: imageSize,
@@ -320,6 +349,7 @@ class _CameraPreviewPageState extends State<CameraPreviewPage>
     setState(() {
       _stage = _Stage.capture;
       _photo = null;
+      _sourceImageSize = Size.zero;
       _shoulder = null;
       _crotch = null;
       _ankle = null;
