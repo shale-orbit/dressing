@@ -58,4 +58,34 @@ void main() {
         decoded.getPixel(decoded.width ~/ 2, decoded.height ~/ 2);
     expect(center.a, greaterThan(120), reason: '中心仍需保留');
   });
+
+  test('深色背景上的浅色衣物不会被泛洪吃空（只剩描边）', () {
+    final source = img.Image(width: 150, height: 150);
+    img.fill(source, color: img.ColorRgb8(38, 38, 42));
+    // 衣物本体带轻微纵向渐变，模拟柔光下的浅色针织
+    for (var y = 30; y < 120; y++) {
+      for (var x = 40; x < 110; x++) {
+        final shade = 200 + ((y - 30) * 40 ~/ 90);
+        source.setPixelRgba(x, y, shade, shade, shade + 4, 255);
+      }
+    }
+
+    final output = CutoutService.removeBackground(
+      Uint8List.fromList(img.encodePng(source)),
+    );
+
+    expect(output, isNotNull);
+    final decoded = img.decodePng(output!)!;
+    for (final probe in const [
+      [0.5, 0.5],
+      [0.3, 0.4],
+      [0.7, 0.6],
+    ]) {
+      final pixel = decoded.getPixel(
+        (decoded.width * probe[0]).round().clamp(0, decoded.width - 1),
+        (decoded.height * probe[1]).round().clamp(0, decoded.height - 1),
+      );
+      expect(pixel.a, greaterThan(200), reason: '衣物内部必须保留，不能只剩边缘');
+    }
+  });
 }

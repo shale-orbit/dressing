@@ -16,7 +16,8 @@ class CutoutService {
   final ImageService images;
 
   Future<File?> cutoutFor(Clothes clothes) async {
-    final name = 'cut_${clothes.imgPath}.png';
+    // 版本前缀：算法改动后旧缓存自动失效，避免继续用坏掉的抠图结果
+    final name = 'cut_v2_${clothes.imgPath}.png';
     final cached = images.cutoutFile(name);
     if (cached.existsSync() && cached.lengthSync() > 0) return cached;
 
@@ -53,14 +54,58 @@ class CutoutService {
     final h = image.height;
     final total = w * h;
 
-    // 1. 从四边向内泛洪，标记与局部颜色接近的背景
+    // 1. 取四边样本色作为背景参考色。
+    //    注意：不能拿相邻像素两两比较，否则会顺着柔和渐变一路爬进衣物内部，
+    //    把整件浅色衣物吃空、只剩深色描边。
+    final references = <img.Pixel>[];
+    final seenKeys = <int>{};
+    final stride = math.max(1, math.min(w, h) ~/ 80);
+    final imageView = image;
+
+    void sample(int x, int y) {
+      final pixel = imageView.getPixel(x, y);
+      final key = (pixel.r.toInt() >> 3 << 10) |
+          (pixel.g.toInt() >> 3 << 5) |
+          (pixel.b.toInt() >> 3);
+      if (!seenKeys.add(key)) return;
+      if (references.length >= 48) return;
+      references.add(pixel);
+    }
+
+    for (var x = 0; x < w; x += stride) {
+      sample(x, 0);
+      sample(x, 1);
+      sample(x, h - 1);
+      sample(x, h - 2);
+    }
+    for (var y = 0; y < h; y += stride) {
+      sample(0, y);
+      sample(1, y);
+      sample(w - 1, y);
+      sample(w - 2, y);
+    }
+
+    const tolerance = 42.0;
+    final nearBackground = Uint8List(total);
+    for (var y = 0; y < h; y++) {
+      for (var x = 0; x < w; x++) {
+        final pixel = image.getPixel(x, y);
+        for (final reference in references) {
+          if (_distance(pixel, reference) <= tolerance) {
+            nearBackground[y * w + x] = 1;
+            break;
+          }
+        }
+      }
+    }
+
+    // 只删与画布边缘连通的背景，衣物内部的浅色高光不会被误删
     final background = Uint8List(total);
     final queue = <int>[];
-    const tolerance = 26.0;
 
     void seed(int x, int y) {
       final index = y * w + x;
-      if (background[index] == 1) return;
+      if (background[index] == 1 || nearBackground[index] == 0) return;
       background[index] = 1;
       queue.add(index);
     }
@@ -80,7 +125,6 @@ class CutoutService {
       final index = queue[cursor++];
       final x = index % w;
       final y = index ~/ w;
-      final current = image.getPixel(x, y);
       for (final offset in const [
         [1, 0],
         [-1, 0],
@@ -92,9 +136,7 @@ class CutoutService {
         if (nx < 0 || ny < 0 || nx >= w || ny >= h) continue;
         final neighbourIndex = ny * w + nx;
         if (background[neighbourIndex] == 1) continue;
-        final pixel = image.getPixel(nx, ny);
-        final distance = _distance(current, pixel);
-        if (distance > tolerance) continue;
+        if (nearBackground[neighbourIndex] == 0) continue;
         background[neighbourIndex] = 1;
         removed++;
         queue.add(neighbourIndex);
@@ -111,8 +153,9 @@ class CutoutService {
     }
 
     final removedRatio = removed / total;
-    if (removedRatio < .04) {
-      // 抠图失败（背景过于杂乱）：改用椭圆软蒙版，至少不留硬矩形边
+    if (removedRatio < .04 || removedRatio > .90) {
+      // 抠图失败：要么几乎没删掉背景，要么把衣物也一并吃空了。
+      // 此时退回椭圆软蒙版，保证衣物主体还在、边缘不发硬。
       for (var y = 0; y < h; y++) {
         for (var x = 0; x < w; x++) {
           final dx = (x - w / 2) / (w / 2);
