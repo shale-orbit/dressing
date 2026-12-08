@@ -33,6 +33,7 @@ class ImageService {
   Directory get matchesDir => Directory(p.join(root.path, 'matches'));
   Directory get shotsDir => Directory(p.join(root.path, 'shots'));
   Directory get avatarsDir => Directory(p.join(root.path, 'avatars'));
+  Directory get cutoutsDir => Directory(p.join(root.path, 'cutouts'));
 
   Future<void> _ensureDirs() async {
     for (final dir in [
@@ -42,6 +43,7 @@ class ImageService {
       matchesDir,
       shotsDir,
       avatarsDir,
+      cutoutsDir,
     ]) {
       await dir.create(recursive: true);
     }
@@ -53,6 +55,9 @@ class ImageService {
   File matchFile(String name) => File(p.join(matchesDir.path, name));
   File shotFile(String name) => File(p.join(shotsDir.path, name));
   File avatarFile(String name) => File(p.join(avatarsDir.path, name));
+
+  /// 衣物去背景后的透明 PNG，用于试穿合成
+  File cutoutFile(String name) => File(p.join(cutoutsDir.path, name));
 
   /// 读取缩略图，缺失时回退到原图，避免清缓存后出现空白
   File? displayFile(String thumbName, String imgName) {
