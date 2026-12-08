@@ -31,6 +31,21 @@ class GarmentQuad {
     ..lineTo(bottomLeft.dx, bottomLeft.dy)
     ..close();
 
+  /// 以四边形中心为基准整体缩放，用于调整服装尺寸
+  GarmentQuad scaled(double factor) {
+    final center = Offset(
+      (topLeft.dx + topRight.dx + bottomRight.dx + bottomLeft.dx) / 4,
+      (topLeft.dy + topRight.dy + bottomRight.dy + bottomLeft.dy) / 4,
+    );
+    Offset expand(Offset point) => center + (point - center) * factor;
+    return GarmentQuad(
+      topLeft: expand(topLeft),
+      topRight: expand(topRight),
+      bottomRight: expand(bottomRight),
+      bottomLeft: expand(bottomLeft),
+    );
+  }
+
   Rect get bounds => Rect.fromLTRB(
         [topLeft.dx, topRight.dx, bottomRight.dx, bottomLeft.dx]
             .reduce((a, b) => a < b ? a : b),
@@ -57,6 +72,10 @@ Rect containRect(Size source, Size target) {
     height,
   );
 }
+
+/// 服装整体尺寸系数：按关键点推算的比例往往略小于真实衣物轮廓，
+/// 统一在这里放大，调大调小只改这一个数
+const double kGarmentScale = 1.25;
 
 /// 由「肩线中点」和「裆点」两个锚点推导服装版型。
 ///
@@ -104,7 +123,7 @@ class TryOnLayout {
       topRight: Offset(_centerX + topHalf, topY),
       bottomRight: Offset(_centerX + bottomHalf, bottomY),
       bottomLeft: Offset(_centerX - bottomHalf, bottomY),
-    );
+    ).scaled(kGarmentScale);
   }
 
   /// 下装：腰头藏在衣摆之下，裤脚延伸到脚踝
@@ -118,7 +137,7 @@ class TryOnLayout {
       topRight: Offset(_centerX + topHalf, topY),
       bottomRight: Offset(_centerX + bottomHalf, bottomY),
       bottomLeft: Offset(_centerX - bottomHalf, bottomY),
-    );
+    ).scaled(kGarmentScale);
   }
 }
 
