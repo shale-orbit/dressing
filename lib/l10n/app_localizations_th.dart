@@ -457,6 +457,9 @@ class AppLocalizationsTh extends AppLocalizations {
   String get fineTune => 'ปรับละเอียด';
 
   @override
+  String get fitHint => 'ลากเสื้อผ้าเพื่อจัดตำแหน่ง ใช้นิ้วสองนิ้วย่อ/ขยาย';
+
+  @override
   String get wardrobeEmptyTitle => 'ตู้เสื้อผ้ายังว่างอยู่';
 
   @override

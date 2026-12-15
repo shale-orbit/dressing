@@ -3,6 +3,18 @@ import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
 
+/// 手动微调量：整体平移 + 以服装自身中心为基准的缩放
+class GarmentAdjust {
+  const GarmentAdjust({this.shift = Offset.zero, this.scale = 1});
+
+  final Offset shift;
+  final double scale;
+
+  bool get isIdentity => shift == Offset.zero && scale == 1;
+
+  static const GarmentAdjust identity = GarmentAdjust();
+}
+
 /// 服装贴到人像上的四角四边形（左上、右上、右下、左下）
 class GarmentQuad {
   const GarmentQuad({
@@ -22,6 +34,20 @@ class GarmentQuad {
     final top = Offset.lerp(topLeft, topRight, u)!;
     final bottom = Offset.lerp(bottomLeft, bottomRight, u)!;
     return Offset.lerp(top, bottom, v)!;
+  }
+
+  /// 套用手动微调：缩放围绕四边形的包围盒中心进行，再整体平移
+  GarmentQuad transformed(GarmentAdjust adjust) {
+    if (adjust.isIdentity) return this;
+    final pivot = bounds.center;
+    Offset map(Offset point) =>
+        pivot + (point - pivot) * adjust.scale + adjust.shift;
+    return GarmentQuad(
+      topLeft: map(topLeft),
+      topRight: map(topRight),
+      bottomRight: map(bottomRight),
+      bottomLeft: map(bottomLeft),
+    );
   }
 
   Path toPath() => Path()
@@ -74,6 +100,8 @@ class TryOnLayout {
     this.ankle,
     this.topAspect,
     this.bottomAspect,
+    this.topAdjust = GarmentAdjust.identity,
+    this.bottomAdjust = GarmentAdjust.identity,
   });
 
   final Offset shoulder;
@@ -87,6 +115,10 @@ class TryOnLayout {
 
   /// 下装图的高宽比（高 / 宽）
   final double? bottomAspect;
+
+  /// 用户手动拖拽/缩放后的微调量（自动版型之外的补偿）
+  final GarmentAdjust topAdjust;
+  final GarmentAdjust bottomAdjust;
 
   double get torso => (crotch - shoulder).distance;
 
@@ -117,7 +149,7 @@ class TryOnLayout {
       topRight: Offset(_centerX + half, topY),
       bottomRight: Offset(_centerX + half * .94, topY + actual),
       bottomLeft: Offset(_centerX - half * .94, topY + actual),
-    );
+    ).transformed(topAdjust);
   }
 
   /// 下装：腰头藏在衣摆之下，裤脚到脚踝，宽度按服装图比例推出
@@ -136,7 +168,7 @@ class TryOnLayout {
       topRight: Offset(_centerX + half, topY),
       bottomRight: Offset(_centerX + half * .92, bottomY),
       bottomLeft: Offset(_centerX - half * .92, bottomY),
-    );
+    ).transformed(bottomAdjust);
   }
 }
 
@@ -373,6 +405,11 @@ class TryOnPainter extends CustomPainter {
       oldDelegate.bottomImage != bottomImage ||
       oldDelegate.layout.shoulder != layout.shoulder ||
       oldDelegate.layout.crotch != layout.crotch ||
+      oldDelegate.layout.ankle != layout.ankle ||
+      oldDelegate.layout.topAdjust.shift != layout.topAdjust.shift ||
+      oldDelegate.layout.topAdjust.scale != layout.topAdjust.scale ||
+      oldDelegate.layout.bottomAdjust.shift != layout.bottomAdjust.shift ||
+      oldDelegate.layout.bottomAdjust.scale != layout.bottomAdjust.scale ||
       oldDelegate.brightness != brightness ||
       oldDelegate.garmentOpacity != garmentOpacity ||
       oldDelegate.showTop != showTop ||

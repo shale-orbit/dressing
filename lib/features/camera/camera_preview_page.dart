@@ -67,6 +67,14 @@ class _CameraPreviewPageState extends State<CameraPreviewPage>
   double _brightness = 1;
   double _garmentOpacity = 1;
 
+  /// 手动拖拽/缩放衣服产生的微调量
+  GarmentAdjust _topAdjust = GarmentAdjust.identity;
+  GarmentAdjust _bottomAdjust = GarmentAdjust.identity;
+  GarmentAdjust? _dragBase;
+  Offset _dragShift = Offset.zero;
+  double _dragStartScale = 1;
+  bool _dragTop = true;
+
   Offset? _shoulder;
   Offset? _crotch;
   Offset? _ankle;
@@ -247,6 +255,8 @@ class _CameraPreviewPageState extends State<CameraPreviewPage>
         _hipWidth = 0;
         _autoAligned = false;
         _showHandles = false;
+        _topAdjust = GarmentAdjust.identity;
+        _bottomAdjust = GarmentAdjust.identity;
       });
       await _disposeController();
       await Future.wait([_loadGarments(), _autoAlign(path)]);
@@ -361,6 +371,8 @@ class _CameraPreviewPageState extends State<CameraPreviewPage>
       _garmentOpacity = 1;
       _showTop = true;
       _showBottom = true;
+      _topAdjust = GarmentAdjust.identity;
+      _bottomAdjust = GarmentAdjust.identity;
       _error = null;
     });
     await _startCamera();
@@ -377,6 +389,8 @@ class _CameraPreviewPageState extends State<CameraPreviewPage>
       _hipWidth = 0;
       _autoAligned = false;
       _showHandles = true;
+      _topAdjust = GarmentAdjust.identity;
+      _bottomAdjust = GarmentAdjust.identity;
     });
   }
 
@@ -426,6 +440,91 @@ class _CameraPreviewPageState extends State<CameraPreviewPage>
     }
   }
 
+  /// 自动版型 + 用户手动微调后的服装布局
+  TryOnLayout? _buildLayout() {
+    final shoulder = _shoulder;
+    final crotch = _crotch;
+    if (shoulder == null || crotch == null) return null;
+    return TryOnLayout(
+      shoulder: shoulder,
+      crotch: crotch,
+      shoulderWidth: _shoulderWidth > 0 ? _shoulderWidth : null,
+      hipWidth: _hipWidth > 0 ? _hipWidth : null,
+      ankle: _ankle,
+      topAspect: _topImage == null ? null : _topImage!.height / _topImage!.width,
+      bottomAspect:
+          _bottomImage == null ? null : _bottomImage!.height / _bottomImage!.width,
+      topAdjust: _topAdjust,
+      bottomAdjust: _bottomAdjust,
+    );
+  }
+
+  /// 判断这次拖拽作用在哪件衣服上：优先命中点，其次取更近的一件
+  void _beginGarmentDrag(Offset local, TryOnLayout layout) {
+    _dragBase = null;
+    final hasTop = _showTop && _topImage != null;
+    final hasBottom = _showBottom && _bottomImage != null;
+    if (!hasTop && !hasBottom) return;
+
+    var targetTop = hasTop;
+    if (hasTop && hasBottom) {
+      final inTop = layout.top.bounds.contains(local);
+      final inBottom = layout.bottom.bounds.contains(local);
+      if (inTop != inBottom) {
+        targetTop = inTop;
+      } else if (!inTop) {
+        targetTop = (local - layout.top.bounds.center).distance <=
+            (local - layout.bottom.bounds.center).distance;
+      }
+    }
+
+    final adjust = targetTop ? _topAdjust : _bottomAdjust;
+    _dragTop = targetTop;
+    _dragBase = adjust;
+    _dragShift = adjust.shift;
+    _dragStartScale = adjust.scale;
+  }
+
+  /// 单指拖动平移，双指捏合缩放；偏移量做边界约束，避免把衣服拖出画面
+  void _updateGarmentDrag(ScaleUpdateDetails details, TryOnLayout layout) {
+    if (_dragBase == null) return;
+    _dragShift += details.focalPointDelta;
+    final scale = (_dragStartScale * details.scale).clamp(.5, 2.5);
+
+    final current = _dragTop ? _topAdjust : _bottomAdjust;
+    final quad = _dragTop ? layout.top : layout.bottom;
+    // 缩放围绕未微调时的中心进行，这里先还原中心再叠加新偏移
+    final baseCenter = quad.bounds.center - current.shift;
+    const margin = 24.0;
+    final center = baseCenter + _dragShift;
+    final clamped = Offset(
+      center.dx.clamp(margin, (_stageSize.width - margin).clamp(margin, 4096.0)),
+      center.dy.clamp(margin, (_stageSize.height - margin).clamp(margin, 4096.0)),
+    );
+    final shift = _dragShift + (clamped - center);
+    _dragShift = shift;
+
+    setState(() {
+      final next = GarmentAdjust(shift: shift, scale: scale);
+      if (_dragTop) {
+        _topAdjust = next;
+      } else {
+        _bottomAdjust = next;
+      }
+    });
+  }
+
+  /// 微调模式下铺满预览的手势层：拖拽/缩放衣服
+  Widget _garmentGestureLayer(TryOnLayout layout) {
+    return GestureDetector(
+      behavior: HitTestBehavior.translucent,
+      onScaleStart: (details) =>
+          _beginGarmentDrag(details.localFocalPoint, layout),
+      onScaleUpdate: (details) => _updateGarmentDrag(details, layout),
+      onScaleEnd: (_) => _dragBase = null,
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
@@ -436,32 +535,20 @@ class _CameraPreviewPageState extends State<CameraPreviewPage>
         builder: (context, constraints) {
           _syncStage(constraints.biggest);
           final composing = _stage == _Stage.compose && _photo != null;
+          final layout = composing ? _buildLayout() : null;
           return Stack(
             fit: StackFit.expand,
             children: [
               Positioned.fill(
                 child: RepaintBoundary(
                   key: _captureKey,
-                  child: composing
+                  child: composing && layout != null
                       ? CustomPaint(
                           painter: TryOnPainter(
                             photo: _photo!,
                             topImage: _topImage,
                             bottomImage: _bottomImage,
-                            layout: TryOnLayout(
-                              shoulder: _shoulder!,
-                              crotch: _crotch!,
-                              shoulderWidth:
-                                  _shoulderWidth > 0 ? _shoulderWidth : null,
-                              hipWidth: _hipWidth > 0 ? _hipWidth : null,
-                              ankle: _ankle,
-                              topAspect: _topImage == null
-                                  ? null
-                                  : _topImage!.height / _topImage!.width,
-                              bottomAspect: _bottomImage == null
-                                  ? null
-                                  : _bottomImage!.height / _bottomImage!.width,
-                            ),
+                            layout: layout,
                             brightness: _brightness,
                             garmentOpacity: _garmentOpacity,
                             showTop: _showTop && _topImage != null,
@@ -472,6 +559,24 @@ class _CameraPreviewPageState extends State<CameraPreviewPage>
                       : _cameraLayer(),
                 ),
               ),
+              if (composing && layout != null) ...[
+                if (_showHandles)
+                  Positioned.fill(
+                    child: IgnorePointer(
+                      child: CustomPaint(
+                        painter: _GarmentFramePainter(
+                          quads: [
+                            if (_showBottom && _bottomImage != null)
+                              layout.bottom,
+                            if (_showTop && _topImage != null) layout.top,
+                          ],
+                        ),
+                      ),
+                    ),
+                  ),
+                // 拖拽/缩放衣服始终可用，微调模式下额外给出虚线边框提示
+                Positioned.fill(child: _garmentGestureLayer(layout)),
+              ],
               if (composing && _showHandles) ..._handles(),
               if (!composing) _guideOverlay(),
               _topBar(l10n, composing),
@@ -901,9 +1006,9 @@ class _CameraPreviewPageState extends State<CameraPreviewPage>
           children: [
             if (composing) ...[
               _infoChip(
-                _autoAligned && !_showHandles
-                    ? l10n.autoAligned
-                    : l10n.alignHint,
+                _showHandles
+                    ? l10n.fitHint
+                    : (_autoAligned ? l10n.autoAligned : l10n.alignHint),
               ),
               const SizedBox(height: 10),
             ],
@@ -1095,6 +1200,61 @@ class _CameraPreviewPageState extends State<CameraPreviewPage>
 }
 
 enum _CameraError { permission, unavailable, failed }
+
+/// 微调模式下给可拖拽的服装描边：虚线外框 + 四角圆点
+class _GarmentFramePainter extends CustomPainter {
+  const _GarmentFramePainter({required this.quads});
+
+  final List<GarmentQuad> quads;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final outline = Paint()
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 1.4
+      ..color = AppColors.accent.withValues(alpha: .8);
+    for (final quad in quads) {
+      final path = quad.toPath();
+      _dashPath(canvas, path, outline);
+      final dot = Paint()..color = AppColors.accent;
+      for (final corner in [
+        quad.topLeft,
+        quad.topRight,
+        quad.bottomRight,
+        quad.bottomLeft,
+      ]) {
+        canvas.drawCircle(corner, 4.5, dot);
+      }
+    }
+  }
+
+  void _dashPath(Canvas canvas, Path path, Paint paint) {
+    for (final metric in path.computeMetrics()) {
+      var distance = 0.0;
+      while (distance < metric.length) {
+        final end = (distance + 8).clamp(0.0, metric.length);
+        canvas.drawPath(metric.extractPath(distance, end), paint);
+        distance = end + 6;
+      }
+    }
+  }
+
+  @override
+  bool shouldRepaint(_GarmentFramePainter oldDelegate) {
+    if (oldDelegate.quads.length != quads.length) return true;
+    for (var i = 0; i < quads.length; i++) {
+      final a = oldDelegate.quads[i];
+      final b = quads[i];
+      if (a.topLeft != b.topLeft ||
+          a.topRight != b.topRight ||
+          a.bottomRight != b.bottomRight ||
+          a.bottomLeft != b.bottomLeft) {
+        return true;
+      }
+    }
+    return false;
+  }
+}
 
 /// 锚点手柄：白环 + 绿色圆心 + 标签
 class _AnchorPainter extends CustomPainter {

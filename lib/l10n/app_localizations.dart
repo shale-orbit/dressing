@@ -944,6 +944,12 @@ abstract class AppLocalizations {
   /// **'微调'**
   String get fineTune;
 
+  /// No description provided for @fitHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'拖动衣服调整位置，双指缩放大小'**
+  String get fitHint;
+
   /// No description provided for @wardrobeEmptyTitle.
   ///
   /// In zh, this message translates to:

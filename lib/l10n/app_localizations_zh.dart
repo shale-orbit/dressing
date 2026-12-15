@@ -452,6 +452,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get fineTune => '微调';
 
   @override
+  String get fitHint => '拖动衣服调整位置，双指缩放大小';
+
+  @override
   String get wardrobeEmptyTitle => '衣橱还是空的';
 
   @override
