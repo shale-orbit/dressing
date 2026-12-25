@@ -26,7 +26,7 @@
 
 <div align="center">
 
-<img src="image/qrcode.png" width="180"/>
+<img src="image/qrcode.png" width="240"/>
 
 **扫码下载 APK**（Android 8.0 及以上）
 
