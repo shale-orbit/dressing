@@ -22,6 +22,25 @@
 - **拍照试穿**：基于人体姿态识别自动对齐服装，可手动微调，支持保存效果图
 - **简洁易用**：三个入口直达核心功能，支持深色模式与中/泰双语
 
+## 下载安装
+
+<div align="center">
+
+<img src="image/qrcode.png" width="180"/>
+
+**扫码下载 APK**（Android 8.0 及以上）
+
+</div>
+
+也可以直接前往 [Releases](https://github.com/shale-orbit/dressing/releases/latest) 页面下载最新版 `dressing.apk`。
+
+安装说明：
+
+1. 用手机扫描上方二维码，或在浏览器打开 Release 链接
+2. 下载 `dressing.apk`
+3. 按提示允许「安装未知来源应用」，完成安装
+4. 首次进入试穿功能时，允许相机与相册权限
+
 ## 界面预览
 
 <table>
@@ -41,25 +60,6 @@
     <td align="center"><img src="image/09-settings.jpg" width="220"/><br/><sub><b>设置</b> · 语言、深色模式、缓存</sub></td>
   </tr>
 </table>
-
-## 下载安装
-
-<div align="center">
-
-<img src="image/qrcode.png" width="180"/>
-
-**扫码下载 APK**（Android 8.0 及以上）
-
-</div>
-
-也可以直接前往 [Releases](https://github.com/shale-orbit/dressing/releases/latest) 页面下载最新版 `dressing.apk`。
-
-安装说明：
-
-1. 用手机扫描上方二维码，或在浏览器打开 Release 链接
-2. 下载 `dressing.apk`
-3. 按提示允许「安装未知来源应用」，完成安装
-4. 首次进入试穿功能时，允许相机与相册权限
 
 ## 功能
 
